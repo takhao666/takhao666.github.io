@@ -1,454 +1,585 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
-<meta name="description" content="Hao 的个人免费资源导航：免费 AI、免费云、免费节点、免费学习与工具，羊毛优惠只是其中一个分支。不用登录，不收钱。" />
-<link rel="icon" href="data:," />
-<title>免费资源导航 · Hao</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
-<style>
-:root{
-  --bg:#f3f5f3; --surface:#fff; --surface2:#e9efe9; --ink:#14211a; --ink2:#4c5b50; --ink3:#849184;
-  --line:#dce3dc; --acc:#0f766e; --acc-d:#0b5e57; --acc-soft:#dff0ee; --amber:#a85e00; --amber-soft:#fcefd8;
-  --red:#b3372a; --red-soft:#f9e9e6; --blue:#1d5aa8; --blue-soft:#e4eefa;
-  --bar:rgba(243,245,243,.93); --shadow:0 1px 2px rgba(18,38,24,.05),0 10px 28px -20px rgba(18,38,24,.28);
-}
-@media (prefers-color-scheme: dark){
-  :root{ --bg:#0d1310; --surface:#151e18; --surface2:#1e2820; --ink:#e9f0ea; --ink2:#a7b7aa; --ink3:#7c8c7f;
-  --line:#29352b; --acc:#4ec9b8; --acc-d:#6ad6c8; --acc-soft:#173527; --amber:#f0b35c; --amber-soft:#382a13;
-  --red:#f08a7d; --red-soft:#3a201b; --blue:#7fb0ec; --blue-soft:#1a2b44; --bar:rgba(13,19,16,.93);
-  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -20px rgba(0,0,0,.7); }
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
-button,input,select{font:inherit}
-a{color:var(--acc)}
-.topbar{position:sticky;top:0;z-index:50;background:var(--bar);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.topbar-in{max-width:1280px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.brand{display:flex;align-items:baseline;gap:9px;white-space:nowrap}
-.brand h1{font-size:19px;font-weight:900;margin:0}
-.brand h1 em{font-style:normal;color:var(--acc)}
-.brand span{font-size:12px;color:var(--ink3);white-space:nowrap}
-.search{flex:1 1 220px;display:flex;align-items:center;gap:8px;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:0 6px 0 13px}
-.search:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
-.search svg{flex:none;color:var(--ink3)}
-.search input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font-size:14.5px;padding:9px 0;outline:none}
-.search input::placeholder{color:var(--ink3)}
-.search kbd{flex:none;font-size:11px;color:var(--ink3);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:var(--surface2)}
-.clearbtn{flex:none;border:0;background:var(--surface2);color:var(--ink2);border-radius:7px;padding:5px 11px;font-size:13px;cursor:pointer;display:none;min-height:30px}
-.seg{flex:none;display:flex;background:var(--surface2);border-radius:10px;padding:3px;gap:2px}
-.seg button{border:0;background:transparent;color:var(--ink2);border-radius:8px;padding:6px 13px;font-size:13.5px;font-weight:700;cursor:pointer;min-height:32px}
-.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
-.viewseg{display:flex;background:var(--surface2);border-radius:10px;padding:3px;gap:2px}
-.viewseg button{border:0;background:transparent;color:var(--ink2);border-radius:8px;padding:6px 10px;font-size:13px;font-weight:700;cursor:pointer;min-height:32px}
-.viewseg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
-.hero{max-width:1280px;margin:0 auto;padding:20px 16px 0}
-.hero h2{font-size:24px;font-weight:900;margin:0 0 6px}
-.hero p{margin:0;font-size:14px;color:var(--ink2);max-width:760px}
-.hero .stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.hero .stat{font-size:12.5px;font-weight:700;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:5px 12px;color:var(--ink2)}
-.hero .stat b{color:var(--acc)}
-.layout{max-width:1280px;margin:0 auto;padding:16px 16px 8px;display:grid;grid-template-columns:216px minmax(0,1fr);gap:26px;align-items:start}
-.side{position:sticky;top:76px}
-.side h2{font-size:12px;letter-spacing:.08em;color:var(--ink3);margin:2px 0 8px;font-weight:700}
-.navlist{display:flex;flex-direction:column;gap:2px}
-.navitem{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:transparent;color:var(--ink2);border-radius:9px;padding:8px 10px;font-size:14px;cursor:pointer;min-height:38px}
-.navitem:hover{background:var(--surface2);color:var(--ink)}
-.navitem[aria-pressed="true"]{background:var(--acc-soft);color:var(--acc);font-weight:700}
-.navitem .n{flex:1;min-width:0}
-.navitem .c{font-size:12px;color:var(--ink3);background:var(--surface2);border-radius:99px;padding:0 7px;line-height:1.7}
-.navitem[aria-pressed="true"] .c{background:var(--surface);color:var(--acc)}
-.side .tip{margin-top:18px;background:var(--amber-soft);border-radius:10px;padding:11px 12px;font-size:12.5px;color:var(--ink2);line-height:1.6}
-.side .tip b{color:var(--ink);display:block;font-size:13px;margin-bottom:2px}
-.subcats{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
-.subcats button{border:1px solid var(--line);background:var(--surface);color:var(--ink2);border-radius:99px;padding:6px 13px;font-size:13px;font-weight:700;cursor:pointer;min-height:34px}
-.subcats button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
-.daily{display:flex;align-items:center;gap:10px;margin:0 0 16px}
-.daily .dl{flex:none;font-size:13px;font-weight:900;background:var(--ink);color:var(--bg);border-radius:8px;padding:7px 11px}
-.daily .track{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
-.dchip{flex:none;display:flex;flex-direction:column;gap:0;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:7px 12px;cursor:pointer;text-align:left;min-height:44px}
-.dchip b{font-size:13px;line-height:1.35;color:var(--ink)}
-.dchip span{font-size:11.5px;color:var(--ink3);line-height:1.35}
-.resultbar{position:sticky;top:57px;z-index:40;background:var(--bar);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin:0 -16px 12px;padding:8px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.resultline{font-size:13px;color:var(--ink3);margin:0;flex:1}
-.resultline b{color:var(--ink)}
-.chip{font-size:12.5px;font-weight:700;background:var(--acc-soft);color:var(--acc);border-radius:99px;padding:4px 10px;border:0;cursor:pointer}
-.chip.clear{background:var(--surface2);color:var(--ink2)}
-section.grp{margin:0 0 30px;scroll-margin-top:110px}
-.grp-head{border-top:3px solid var(--acc);padding-top:12px;margin:0 0 14px}
-.grp-head.wool{border-color:var(--amber)}
-.grp-head h2{font-size:20px;font-weight:900;margin:0}
-.grp-head p{font-size:13px;color:var(--ink2);margin:4px 0 0}
-section.cat{margin:0 0 22px;scroll-margin-top:110px}
-.sec-head{display:flex;align-items:baseline;gap:10px;margin:0 0 12px}
-.sec-head h3{font-size:17px;font-weight:900;margin:0}
-.sec-head .cnt{font-size:12.5px;color:var(--ink3)}
-.sec-head .desc{font-size:13px;color:var(--ink2);margin:0;flex:1;text-align:right}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
-.list .grid{grid-template-columns:minmax(0,1fr)}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:15px 16px 13px;display:flex;flex-direction:column;gap:7px;box-shadow:var(--shadow)}
-.card:hover{border-color:var(--acc)}
-.card .head{display:flex;align-items:flex-start;gap:10px}
-.avatar{flex:none;width:36px;height:36px;border-radius:10px;background:var(--acc-soft);color:var(--acc);font-weight:900;font-size:16px;display:flex;align-items:center;justify-content:center}
-.card h3{font-size:15.5px;line-height:1.4;margin:1px 0 0;font-weight:900;overflow-wrap:anywhere}
-.badges{display:flex;gap:5px;flex-wrap:wrap;margin-left:46px;margin-top:-4px}
-.badge{font-size:11px;font-weight:700;border-radius:5px;padding:1px 7px;line-height:1.6;white-space:nowrap}
-.b-cn{background:var(--red-soft);color:var(--red)} .b-gl{background:var(--blue-soft);color:var(--blue)}
-.b-free{background:var(--acc-soft);color:var(--acc)} .b-cheap{background:var(--amber-soft);color:var(--amber)} .b-quota{background:var(--surface2);color:var(--ink2)}
-.card p.get{margin:0;font-size:13.5px;line-height:1.65;color:var(--ink);overflow-wrap:anywhere}
-.card p.how{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink2);overflow-wrap:anywhere}
-.card p.how b{color:var(--ink)}
-.card .foot{margin-top:auto;padding-top:8px;border-top:1px dashed var(--line);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.golink{display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:13.5px;text-decoration:none;background:var(--acc);color:#fff;border-radius:8px;padding:7px 14px;min-height:34px}
-.golink:hover{background:var(--acc-d)}
-@media (prefers-color-scheme: dark){.golink{color:#0b120d}}
-.domain{font-size:12px;color:var(--ink3);font-family:ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
-.appnote{font-size:12.5px;color:var(--ink2);font-weight:700}
-.copybtn{border:1px solid var(--line);background:var(--surface);color:var(--ink2);border-radius:8px;padding:6px 10px;font-size:12.5px;cursor:pointer;min-height:32px}
-.empty{display:none;text-align:center;padding:56px 16px;color:var(--ink2)}
-.empty b{display:block;font-size:17px;color:var(--ink);margin-bottom:6px}
-.empty button{margin-top:12px;border:1.5px solid var(--acc);background:transparent;color:var(--acc);border-radius:9px;padding:8px 18px;font-weight:700;cursor:pointer;min-height:38px}
-.more{max-width:1280px;margin:6px auto 0;padding:0 16px}
-details.fold{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:12px;box-shadow:var(--shadow)}
-details.fold summary{cursor:pointer;font-weight:900;font-size:15px;padding:14px 18px;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:48px}
-details.fold summary::-webkit-details-marker{display:none}
-details.fold summary::after{content:"展开";font-size:12.5px;font-weight:700;color:var(--acc)}
-details.fold[open ] summary::after{content:"收起"}
-.fold .body{padding:0 18px 16px;font-size:13.5px;color:var(--ink2)}
-.fold ul{margin:0;padding-left:19px;display:grid;gap:6px}
-.fold ul b{color:var(--ink)}
-.fold li a{overflow-wrap:anywhere}
-footer{max-width:1280px;margin:0 auto;padding:8px 16px 90px;color:var(--ink3);font-size:12.5px}
-#toTop{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);box-shadow:var(--shadow);cursor:pointer;font-size:17px;display:none;align-items:center;justify-content:center}
-#toTop.show{display:flex}
-@media (max-width:820px){
-  .layout{grid-template-columns:minmax(0,1fr);gap:0;padding-top:12px}
-  .side{position:static;margin-bottom:14px}
-  .side h2,.side .tip{display:none}
-  .navlist{flex-direction:row;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
-  .navitem{flex:none;width:auto;padding:7px 13px;border:1px solid var(--line);background:var(--surface);border-radius:99px;min-height:36px}
-  .navitem .c{display:none}
-  .navitem[aria-pressed="true"]{border-color:var(--acc)}
-  .brand span{display:none}
-  .brand h1{font-size:17px}
-  .hero h2{font-size:20px}
-  .seg button{padding:6px 10px}
-  .search kbd{display:none}
-  .sec-head .desc{display:none}
-  .grid{grid-template-columns:minmax(0,1fr)}
-  .daily{flex-direction:column;align-items:stretch;gap:6px}
-  .daily .dl{align-self:flex-start}
-  .resultbar{top:54px}
-}
-@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style>
-</head>
-<body>
-<header class="topbar">
-  <div class="topbar-in">
-    <div class="brand"><h1>免费资源<em>导航</em></h1><span>Hao · takhao666.ggff.net</span></div>
-    <label class="search">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-      <input id="q" type="search" placeholder="搜 DeepSeek / 免费 VPS / 外卖券 / 免费课程…" autocomplete="off" />
-      <button class="clearbtn" id="clearBtn" type="button">清除</button>
-      <kbd>/</kbd>
-    </label>
-    <div class="seg" role="group" aria-label="按地区筛选">
-      <button type="button" id="tabAll" aria-pressed="true">全部</button>
-      <button type="button" id="tabCn" aria-pressed="false">国内</button>
-      <button type="button" id="tabGl" aria-pressed="false">国外</button>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>TAK</title>
+    <style>
+      :root {
+        --bg: #f4f6fa;
+        --surface: #ffffff;
+        --surface-2: #eef2f8;
+        --ink: #101c2e;
+        --ink-2: #42536c;
+        --muted: #71809a;
+        --line: #dde4ee;
+        --accent: #1c64d8;
+        --accent-ink: #ffffff;
+        --ok: #0d7a4a;
+        --ok-bg: #e3f4ec;
+        --warn: #9a6206;
+        --warn-bg: #fdf0da;
+        --bad: #a83232;
+        --bad-bg: #fbe9e9;
+        --user: #5b54a6;
+        --user-bg: #ebeaf7;
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0c1320;
+          --surface: #141f31;
+          --surface-2: #1a2740;
+          --ink: #e9eff8;
+          --ink-2: #b3c0d4;
+          --muted: #8494ad;
+          --line: #263550;
+          --accent: #4d8df0;
+          --accent-ink: #0b1526;
+          --ok: #4cc38a;
+          --ok-bg: #123528;
+          --warn: #e0a63f;
+          --warn-bg: #3a2c10;
+          --bad: #ef7d7d;
+          --bad-bg: #3d1d1d;
+          --user: #a79fe8;
+          --user-bg: #272355;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--accent); }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px 64px; }
+
+      header.hero { padding: 34px 0 6px; }
+      header.hero h1 {
+        margin: 0 0 8px;
+        font-size: clamp(30px, 6vw, 44px);
+        line-height: 1.15;
+        letter-spacing: -0.01em;
+        font-weight: 800;
+      }
+      header.hero p.lede { margin: 0; color: var(--ink-2); font-size: 16px; max-width: 46em; }
+      .rule-strip {
+        display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px;
+      }
+      .rule-strip span {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 999px; padding: 6px 12px; font-size: 13px; color: var(--ink-2);
+      }
+      .rule-strip b { color: var(--ink); font-weight: 600; }
+
+      .toolbar {
+        position: sticky; top: 0; z-index: 20;
+        background: var(--bg);
+        padding: 14px 0 10px;
+      }
+      .searchbox {
+        display: flex; align-items: center; gap: 10px;
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 12px; padding: 0 14px;
+      }
+      .searchbox svg { flex: none; color: var(--muted); }
+      .searchbox input {
+        flex: 1; min-width: 0; border: 0; outline: 0; background: transparent;
+        color: var(--ink); font-size: 16px; min-height: 46px;
+      }
+      .searchbox input::placeholder { color: var(--muted); }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+      .chip {
+        appearance: none; border: 1px solid var(--line); background: var(--surface);
+        color: var(--ink-2); border-radius: 999px; padding: 8px 16px;
+        font-size: 14px; cursor: pointer; min-height: 38px;
+      }
+      .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
+      .count { color: var(--muted); font-size: 13px; margin-top: 8px; }
+
+      section.cat { margin-top: 30px; }
+      .cat-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+      .cat-head h2 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.01em; }
+      .cat-head .cat-note { color: var(--muted); font-size: 14px; }
+      .sub-head {
+        margin: 22px 0 10px; font-size: 16px; font-weight: 700; color: var(--ink);
+        display: flex; align-items: center; gap: 8px;
+      }
+      .sub-head::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+      .grid {
+        display: grid; gap: 14px;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      }
+      @media (max-width: 420px) { .grid { grid-template-columns: 1fr; } }
+
+      .card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 18px;
+        display: flex; flex-direction: column; gap: 10px;
+      }
+      .card-top { display: flex; align-items: flex-start; gap: 10px; }
+      .card h3 { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.35; }
+      .badge {
+        flex: none; font-size: 12px; font-weight: 600; line-height: 1;
+        padding: 5px 8px; border-radius: 6px; margin-left: auto; white-space: nowrap;
+      }
+      .badge.ok { background: var(--ok-bg); color: var(--ok); }
+      .badge.warn { background: var(--warn-bg); color: var(--warn); }
+      .badge.user { background: var(--user-bg); color: var(--user); }
+      .domain { font-size: 13px; color: var(--muted); word-break: break-all; margin-top: -6px; }
+      .desc { margin: 0; color: var(--ink-2); font-size: 14.5px; }
+      .price {
+        background: var(--surface-2); border-radius: 10px; padding: 9px 12px;
+        font-size: 13.5px; color: var(--ink-2);
+      }
+      .price b { color: var(--ink); font-weight: 600; }
+      .pays { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+      .pays .lbl { font-size: 13px; color: var(--muted); }
+      .pay {
+        font-size: 12.5px; font-weight: 600; padding: 4px 9px; border-radius: 999px;
+        background: var(--ok-bg); color: var(--ok);
+      }
+      .pay.dim { background: var(--surface-2); color: var(--muted); font-weight: 500; }
+      .caveat {
+        font-size: 13.5px; color: var(--warn);
+        background: var(--warn-bg); border-radius: 10px; padding: 9px 12px;
+      }
+      .card .go {
+        margin-top: auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+        background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 600;
+        border-radius: 10px; padding: 11px 16px; font-size: 15px; min-height: 44px;
+      }
+
+      .notebox {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 16px 18px; margin-top: 14px;
+      }
+      .notebox h4 { margin: 0 0 8px; font-size: 15px; }
+      .notebox ul { margin: 0; padding-left: 20px; color: var(--ink-2); font-size: 14px; }
+      .notebox li { margin: 4px 0; }
+      .notebox li b { color: var(--ink); }
+
+      .empty {
+        display: none; text-align: center; color: var(--muted);
+        padding: 44px 16px; font-size: 15px;
+      }
+      footer { margin-top: 44px; color: var(--muted); font-size: 13px; }
+      .hidden { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="hero">
+        <h1>TAK</h1>
+        <p class="lede">TAK 的收藏站，分三类：<b>账号购买</b>（社交账号、AI 账号与 API 额度、手机号接码）、<b>声音克隆</b>（只留免费版）、<b>资源</b>（实用站点）。账号购买里标「已核实」的站点都过了两条硬标准——<b>现在能打开能用</b>、付费的<b>同时支持支付宝和微信支付</b>；你自己提供的链接会单独标明，不混进已核实里。</p>
+        <div class="rule-strip">
+          <span>核实日期 <b>2026-11-29</b></span>
+          <span>发卡类 <b>先小额测试</b>，别大额囤货</span>
+          <span>你提供的链接<b>按你确认能打开</b>直接收录</span>
+        </div>
+      </header>
+
+      <div class="toolbar">
+        <div class="searchbox">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+          <input id="q" type="search" placeholder="搜站点、品类、关键词，如 Telegram、克隆、接码…" autocomplete="off" />
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="分类筛选"></div>
+        <div class="count" id="count"></div>
+      </div>
+
+      <main id="main"></main>
+      <div class="empty" id="empty">没有匹配的站点，换个关键词试试。</div>
+
+      <footer>价格为 2026-11-29 核实时页面所见，会随时变动，下单前以站内结算页为准。账号买卖多违反各平台服务条款，买来的号可能被封或被找回，只建议小额、非重要用途。</footer>
     </div>
-    <div class="viewseg" role="group" aria-label="视图切换">
-      <button type="button" id="viewGrid" aria-pressed="true">网格</button>
-      <button type="button" id="viewList" aria-pressed="false">列表</button>
-    </div>
-  </div>
-</header>
-<div class="hero">
-  <h2>公开免费资源，一个站找全</h2>
-  <p>免费 AI、免费云服务器、免费节点、免费学习与工具，都在这里。羊毛优惠只是其中一个分支。所有条目只做公开资源的整理导航，不用登录，不收钱，不收集账号信息。</p>
-  <div class="stats" id="heroStats"></div>
-</div>
-<div class="layout">
-  <aside class="side">
-    <h2>分类</h2>
-    <nav class="navlist" id="navList" aria-label="按分类筛选"></nav>
-    <div class="tip"><b>先看避坑</b>免费 VPN 只用大厂的；立减金 3–30 天过期，领了尽快用；凡是要交钱、报验证码才能领券的，全是骗局。完整提醒在页面底部展开看。</div>
-  </aside>
-  <main id="mainEl">
-    <div class="daily">
-      <span class="dl">今日顺手领</span>
-      <div class="track" id="dailyTrack"></div>
-    </div>
-    <div class="resultbar">
-      <p class="resultline" id="resultLine" aria-live="polite"></p>
-      <span id="activeChips"></span>
-    </div>
-    <div class="subcats" id="subCats"></div>
-    <div id="sections"></div>
-    <div class="empty" id="emptyState">
-      <b>没找到匹配的条目</b>
-      换个关键词试试，比如「AI」「券」「节点」「免费」。
-      <br /><button type="button" id="resetBtn">清除全部筛选</button>
-    </div>
-  </main>
-</div>
-<div class="more">
-  <details class="fold">
-    <summary>避坑提醒（重要）</summary>
-    <div class="body"><ul>
-      <li><b>免费 VPN 只用大厂的：</b>市面上大量不知名免费 VPN 存在泄漏数据、转卖带宽的问题。只用 Proton、Windscribe、Cloudflare WARP 这类有独立审计、靠付费用户养免费版的；来路不明的「免费节点订阅」不要用来登录银行、支付类账号。</li>
-      <li><b>立减金领了就尽快用：</b>微信/支付宝立减金有效期通常只有 3–30 天，过期直接作废；云闪付 62VIP 的每月 6 元券要手动领、当月用。</li>
-      <li><b>免费云服务器有回收规则：</b>甲骨文 Always Free 闲置可能被回收，重要数据自己备份；注册都要绑卡验证，选区域时想清楚，主区域选定后不能改。</li>
-      <li><b>「免费额度」不等于无限免单：</b>AWS 新账号是 $200 额度、6 个月到期，超额会真实扣费，注册后第一件事是设账单提醒；Vercel Hobby 免费版只许个人非商用。</li>
-      <li><b>凡是要你交钱、报密码验证码才能「领券」的，全是骗局。</b>正规优惠只走各 App 内的官方入口。</li>
-    </ul></div>
-  </details>
-  <details class="fold">
-    <summary>数据来源与时效</summary>
-    <div class="body">
-      <p style="margin-top:0">免费额度与活动规则于 2026 年 11 月核验，平台随时可能调整，请以各官方页面 / App 内实际显示为准。</p>
-      <ul>
-        <li>免费 AI 对比：<a href="https://ai4chat.co/free-ai-models" target="_blank" rel="noopener">ai4chat.co/free-ai-models</a>、<a href="https://universaldigitalassistant.com/guides/free-ai-assistants-compared/" target="_blank" rel="noopener">universaldigitalassistant.com</a></li>
-        <li>国内 AI：<a href="https://www.91yun.co/archives/77509" target="_blank" rel="noopener">91yun.co 国内免费 AI 大全</a></li>
-        <li>外卖 / 支付羊毛总表：<a href="https://www.acmefree.com/posts/food-delivery-savings-guide-2026/" target="_blank" rel="noopener">AcmeFree 外卖总表</a>、<a href="https://acmefree.com/posts/payment-app-daily-perks-2026/" target="_blank" rel="noopener">AcmeFree 支付总表</a></li>
-        <li>免费 VPN：<a href="https://unstore.io/discover/best-free-vpn-alternatives/" target="_blank" rel="noopener">unstore.io 免费 VPN 对比</a></li>
-        <li>免费云服务器：<a href="https://klymentiev.com/blog/free-vps" target="_blank" rel="noopener">klymentiev.com Free VPS 对比</a>、<a href="https://www.oracle.com/uk/cloud/free/" target="_blank" rel="noopener">Oracle Cloud Free Tier 官方</a></li>
-        <li>开发者免费额度：<a href="https://kurums.com/free-developer-tools-hosting/?v=653f5ac96a69" target="_blank" rel="noopener">kurums.com 免费额度对比</a></li>
-      </ul>
-    </div>
-  </details>
-</div>
-<footer>本页只做公开免费资源的整理导航，不收集任何账号信息。涉及绑卡、注册的免费服务，请自行判断后使用。内容核验于 2026 年 11 月。</footer>
-<button id="toTop" type="button" aria-label="回到顶部">↑</button>
-<script>
-var GROUPS=[
- {k:'ai',t:'免费 AI',d:'国内外大模型、绘画设计工具，打开就能免费用。'},
- {k:'cloud',t:'免费云 · 开发',d:'免费服务器、托管、数据库，个人项目够用的免费层。'},
- {k:'vpn',t:'免费节点 · VPN',d:'只收有独立审计的大厂免费版。'},
- {k:'learn',t:'免费学习 · 工具',d:'免费课程、证书、存储和邮箱。'},
- {k:'wool',t:'羊毛优惠',d:'日常省钱的一个分支，不是本站主题。'}
-];
-var CATS=[
- {k:'aicn',g:'ai',r:'cn',t:'国内免费 AI',d:'不用翻墙、打开就能用的国产大模型。'},
- {k:'ai',g:'ai',r:'gl',t:'国外免费 AI 对话',d:'海外大模型的免费版额度对比。'},
- {k:'img',g:'ai',r:'gl',t:'AI 绘画 · 设计',d:'免费生图、做海报、做 UI 的工具。'},
- {k:'cloud',g:'cloud',r:'gl',t:'免费云服务器 · VPS',d:'真·永久免费的只有甲骨文和谷歌两家。'},
- {k:'dev',g:'cloud',r:'gl',t:'开发者免费额度',d:'建站、托管、数据库、CI 的免费层。'},
- {k:'vpn',g:'vpn',r:'gl',t:'免费节点 · VPN',d:'只收有独立审计的大厂免费版。'},
- {k:'learn',g:'learn',r:'gl',t:'免费学习 · 证书',d:'真免费带证书的和只能免费旁听的，分清楚再学。'},
- {k:'tool',g:'learn',r:'gl',t:'免费存储 · 邮箱',d:'白送的云存储和加密邮箱。'},
- {k:'shop',g:'wool',r:'cn',t:'电商购物',d:'下单前先过一遍返利和优惠券入口。'},
- {k:'food',g:'wool',r:'cn',t:'外卖餐饮',d:'三家外卖的券包和免费领券口令。'},
- {k:'pay',g:'wool',r:'cn',t:'支付 · 银行',d:'支付宝、微信、云闪付和各家银行的日常立减金。'},
- {k:'life',g:'wool',r:'cn',t:'出行 · 生活 · 国补',d:'火车票、生活缴费、数码国补这类金额大的。'}
-];
-var ITEMS=[
- /* ---------------- 国内 · 电商购物 ---------------- */
- {n:'返利网', r:'cn', c:'shop', f:'免费使用', get:'天猫、淘宝、京东、苏宁等 400+ 电商的返利入口，购物先过返利网再下单，成交后返现金到账户，可提现到支付宝/银行卡。', how:'<b>用法：</b>下单前在返利网搜商品或点商家入口跳转购买，别直接打开电商 App 下单。', url:'https://www.fanli.com', dom:'fanli.com', tags:'返利 淘宝 京东 天猫 提现'},
- {n:'一淘', r:'cn', c:'shop', f:'免费使用', get:'阿里巴巴官方返利导购：超高返利、大额红包和优惠券，覆盖淘宝、天猫、飞猪，下单自动跟单返集分宝/现金。', how:'<b>用法：</b>淘宝系购物优先走一淘，和官方活动券可以叠加。', url:'https://www.etao.com', dom:'etao.com', tags:'返利 阿里 淘宝 天猫 官方'},
- {n:'折800', r:'cn', c:'shop', f:'免费使用', get:'特卖导购平台，主打限时折扣和 9.9 包邮专区，适合淘日用品、小百货的尾货特价。', how:'<b>用法：</b>看「今日特卖」和限时秒杀，下单前对比一下原平台价格。', url:'https://www.zhe800.com', dom:'zhe800.com', tags:'特卖 折扣 秒杀 包邮'},
- {n:'蜜源', r:'cn', c:'shop', f:'免费使用', get:'查隐藏优惠券的 App：与大量商家合作发内部券，淘宝/京东/拼多多下单前搜一下商品名，常能搜到店铺页面看不到的大额券，还带返利。', how:'<b>用法：</b>复制商品链接到蜜源里查券，领券后再跳回原平台下单。', url:'https://www.gzmiyuan.com', dom:'gzmiyuan.com', tags:'优惠券 隐藏券 查券 返利'},
- {n:'爱淘宝', r:'cn', c:'shop', f:'免费使用', get:'阿里旗下购物分享站，基于淘宝数据精选特卖商品，适合漫无目的逛特价、看达人推荐清单时顺手比价。', how:'<b>用法：</b>当特价精选频道逛，看中再回淘宝搜同款比价。', url:'https://ai.taobao.com', dom:'ai.taobao.com', tags:'淘宝 特卖 精选'},
- {n:'什么值得买 · 银行优惠线报', r:'cn', c:'shop', f:'免费看', get:'值友每日整理的各大银行优惠合集：哪家银行今天在京东/淘宝/12306 有满减、立减金，按银行和日期排好，薅银行羊毛前先翻一遍。', how:'<b>用法：</b>按自己手里的银行卡搜对应银行，看清活动入口和截止日再去银行 App 领。', url:'https://post.smzdm.com/p/arr3g66x/', dom:'smzdm.com', tags:'银行 优惠 线报 满减 什么值得买'},
- {n:'返利网站导航大全', r:'cn', c:'shop', f:'免费看', get:'21 个国内外返利平台的分类导航：现金返还、优惠券叠加、跨境返利都有，带官网入口和介绍，一次对比完所有返利渠道。', how:'<b>用法：</b>海淘和跨境购物前来这里挑对应地区的返利站。', url:'https://www.mengnav.com/favorites/fanliwangzhan', dom:'mengnav.com', tags:'返利 导航 海淘 跨境 集合'},
 
- /* ---------------- 国内 · 外卖餐饮 ---------------- */
- {n:'美团神券包年卡', r:'cn', c:'food', f:'低价回本', get:'9.9 元买年卡：72 张 5 元神券，每月发 6 张、连发 12 个月。用 2 张就回本，天天点外卖的人基本闭眼买。', how:'<b>入口：</b>美团 App 搜「神券包」进年卡页购买；攻略见右侧链接的总表。', url:'https://www.acmefree.com/posts/food-delivery-savings-guide-2026/', ul:'外卖总表攻略', tags:'美团 外卖 神券 年卡'},
- {n:'淘宝闪购吃货卡（原饿了么）', r:'cn', c:'food', f:'低价回本', get:'0.1 元或 0.9 元开吃货卡，拿 6 张 5 元无门槛券，用 1 张就回本。注意饿了么外卖现在以「淘宝闪购」名义展示，别在旧入口里找。', how:'<b>入口：</b>淘宝闪购 / 饿了么 App 搜「吃货卡」；学生号整点还有额外口令券。', url:'https://www.acmefree.com/posts/food-delivery-savings-guide-2026/', ul:'外卖总表攻略', tags:'饿了么 淘宝闪购 吃货卡 外卖券'},
- {n:'京东外卖每日领券', r:'cn', c:'food', f:'完全免费', get:'没有会员费，每天进京东外卖频道直接领当日券，适合不想买任何卡、只想顺手省的人。', how:'<b>入口：</b>京东 App 搜「外卖」进频道领券，下单叠加店铺满减最划算。', url:'https://www.acmefree.com/posts/food-delivery-savings-guide-2026/', ul:'外卖总表攻略', tags:'京东 外卖 免费券 每日'},
- {n:'美团拼好饭', r:'cn', c:'food', f:'低价', get:'拼单价的外卖频道：多人拼一份的价格，不赶时间、预算紧时比正价频道便宜不少，适合午餐凑单。', how:'<b>入口：</b>美团 App 首页「拼好饭」频道，提前下单避开高峰配送慢的问题。', tags:'美团 拼好饭 便宜外卖'},
+    <script>
+      var CATS = [
+        {
+          id: "faka", name: "账号购买", note: "社交账号 / AI 账号与 API / 手机号接码；标「已核实」的都过了「能打开 + 双支付」筛选，例外单独标注",
+          subs: [
+            {
+              name: "社交账号",
+              sites: [
+                {
+                  name: "账号星球 AccountBoy", url: "https://xkz.acceboy.com", domain: "xkz.acceboy.com",
+                  badge: "ok", badgeText: "已核实 · 强证据",
+                  desc: "海外社交号最全的一家：Telegram、TikTok、Facebook、X、Instagram、Google ID、Apple ID、Gmail，也有 ChatGPT、Gemini、Claude 等 AI 账号，另有第三方卖家市场。",
+                  price: "Telegram ¥9.9 · TikTok ¥15 起 · X ¥20 · ChatGPT Plus ¥140 · Claude Pro ¥150 · Netflix ¥28",
+                  pays: ["支付宝", "微信支付", "Binance", "PayPal", "Visa/Mastercard"],
+                  caveat: "可游客结账，站方称 3 天质保；需海外网络，部分国内直连打不开；微信支付据第三方结账记录有 +20% 手续费；第三方卖家质量参差。"
+                },
+                {
+                  name: "账号乐", url: "https://zhanghaole.com/", domain: "zhanghaole.com",
+                  badge: "ok", badgeText: "已核实 · 结账页验证",
+                  desc: "专卖海外号：Telegram、TikTok、Facebook、Google/Gmail、X、微软邮箱、Apple ID。下单免注册，卡密直接发到邮箱。",
+                  price: "美国 Telegram 三年号 ¥15 · X 账号 ¥8–20 · Facebook ¥9 · Apple ID ¥15.88 · Gmail 老号 ¥35",
+                  pays: ["支付宝", "微信支付"],
+                  caveat: "支付宝和微信是在实时结账弹窗里直接看到的；售后保障期只有 24 小时，要订单号。"
+                },
+                {
+                  name: "Rita 二号 · 小红书账号店铺", url: "https://ritann.ccwu.cc", domain: "ritann.ccwu.cc",
+                  badge: "user", badgeText: "你提供 · 已打开",
+                  desc: "专卖小红书账号的发卡店铺，客服走 Telegram（Ritann66），站内有补货通知频道。",
+                  price: "",
+                  pays: [],
+                  caveat: "支付方式未核实。站内公告写明：只包首登检测正常，平台风控、跳实名/人脸、异地等问题一律不售后；大额购买前先少量测试。"
+                },
+                {
+                  name: "发卡商品页 · yyjh188.top", url: "https://yyjh188.top/item/5682", domain: "yyjh188.top/item/5682",
+                  badge: "user", badgeText: "你提供 · 可打开",
+                  desc: "你提供的发卡商品链接，归在社交账号一类。",
+                  price: "",
+                  pays: [],
+                  caveat: "你确认能打开，已按链接收录；发卡类下单前先小额测试。"
+                },
+                {
+                  name: "发卡店铺 · f.sdyck.com", url: "https://f.sdyck.com/shop/ZRFZG6DX", domain: "f.sdyck.com/shop/ZRFZG6DX",
+                  badge: "user", badgeText: "你提供 · 可打开",
+                  desc: "你提供的发卡店铺链接，归在社交账号一类。",
+                  price: "",
+                  pays: [],
+                  caveat: "你确认能打开，已按链接收录；发卡类下单前先小额测试。"
+                }
+              ]
+            },
+            {
+              name: "AI 账号 / API 额度",
+              sites: [
+                {
+                  name: "小久卡网", url: "https://98-xj.com/", domain: "98-xj.com",
+                  badge: "ok", badgeText: "已核实 · 强证据",
+                  desc: "AI 订阅代充：充到你自己的账号，不给密码。ChatGPT Plus/Pro/Go/Codex、Claude、Grok 都有，30 天按比例质保。站方称 2026 年 6 月上线、已 19,000+ 付费订单。",
+                  price: "ChatGPT Plus ¥110/月 · Pro 200 ¥1020 · Claude Pro ¥148 · Max 20x ¥1580 · Grok Plus ¥51",
+                  pays: ["支付宝", "微信支付", "USDT"],
+                  caveat: "人民币支付走它在外部卡网的店铺（微信 wzyp.cn、支付宝 catfk.com），下单时看清跳转域名。"
+                },
+                {
+                  name: "GoPlus", url: "https://www.goplus.pro/", domain: "goplus.pro",
+                  badge: "ok", badgeText: "已核实 · 本站自述",
+                  desc: "同类代充：ChatGPT Plus/Pro、Gemini Pro/Ultra、Claude Pro、Grok，充自己账号、无需提供密码，小店自助加人工交付。",
+                  price: "ChatGPT Plus ¥165 起 · Pro 100/200/500 为 ¥830 / ¥1500 / ¥4000 每月",
+                  pays: ["支付宝", "微信支付"],
+                  caveat: "双支付来自本站文章自述，未在实时结账页截图验证，证据比前几家稍弱。"
+                },
+                {
+                  name: "Cocodot", url: "https://cocodot.co/", domain: "cocodot.co",
+                  badge: "ok", badgeText: "已核实 · 强证据",
+                  desc: "OpenAI 兼容 API 中转：换个 base_url 就能用 GPT-5.x 系列，按 token 计费。另有面向美国用户的虚拟卡业务。",
+                  price: "按 token 用量计费；虚拟卡开卡 $9.9 一次性、充值 3%、$1/月活跃费",
+                  pays: ["支付宝", "微信支付", "USDT / USDC"],
+                  caveat: "中转额度是 Cocodot 的，不会进你自己的官方 OpenAI 账户余额；调用前要先实名 L1；虚拟卡开通成功不保证。"
+                },
+                {
+                  name: "AIPayCards 爱付卡", url: "https://aipaycards.com/", domain: "aipaycards.com",
+                  badge: "ok", badgeText: "已核实 · 强证据",
+                  desc: "专为 AI 订阅开的虚拟卡：ChatGPT、Claude、OpenAI API、Cursor、Gemini、Grok 订阅付款用，支持大陆个人与企业，余额 1–7 天可提现。",
+                  price: "开卡费 0.2–1.2 USDT（按卡档）",
+                  pays: ["支付宝", "微信支付"],
+                  caveat: "充值不是即时到账：提交付款截图后人工审核，支付宝约 1 小时、微信 1 小时内到账。"
+                }
+              ]
+            },
+            {
+              name: "手机号 / 接码",
+              sites: [
+                {
+                  name: "大葡萄 Daputao", url: "https://daputao.me/", domain: "daputao.me",
+                  badge: "warn", badgeText: "弱证据",
+                  desc: "全球短信接码：Telegram、Google、TikTok 等 100+ 项目，宣称真实 SIM、非 VoIP 号码，需注册登录，24/7 客服。",
+                  price: "第三方目录称 30 元起充（多国实卡）",
+                  pays: ["支付宝?", "微信支付?"],
+                  caveat: "支付宝/微信只在第三方目录文章里看到，本站抓到的页面没显示支付方式——这一类里唯一勉强沾边的，其余接码平台（5SIM、SMS-Man、HeroSMS 等）都只收 USDT/银行卡/加密货币。"
+                }
+              ]
+            }
+          ],
+          footnotes: [
+            {
+              title: "没通过筛选的（供参考，别当推荐）",
+              items: [
+                "<b>国内号（微信/抖音/小红书/快手/微博/B站）：没有一家通过。</b>品类最全的是买小号网 mxiaohao.com（微信 5 年号 ¥1640、抖音万粉 ¥980、小红书万粉老号 ¥850），能打开，但支付方式藏在登录后，无法核实，按标准排除。",
+                "<b>银河录像局 nf.video</b>：只有支付宝，没有微信，排除。",
+                "<b>账号巴士 zhanghaobus.com</b>：只收 USDT，排除。",
+                "<b>OpenRouter</b>：有支付宝、没有微信，排除。",
+                "<b>爱发卡、幻世发卡、发卡喵</b>：都是招商家开店的商户端平台，买家侧没显示双支付，排除。"
+              ]
+            },
+            {
+              title: "风险提示",
+              items: [
+                "账号买卖常违反平台服务条款，买来的号可能被封、被找回或被限制，质保期普遍很短（账号乐只有 24 小时）。别用在重要账号上。",
+                "发卡网是跑路高发品类：Linux.do 2026-11-02 有用户记录付款后查不到订单、客服失联。没有活跃社群的独立卡网按高风险对待，超低价多是收割套路——先小额测试。",
+                "支付宝/微信一般要绑银行卡才能充值；只有 USDT 的话，小久卡网、Cocodot、账号星球（Binance）也收 USDT/加密货币，可走这条路。",
+                "虚拟卡平台近两年倒了一批（WildCard、FomePay、Dupay、BinPay 均已关闭），开卡前先确认最新状态，别往里放大额余额。"
+              ]
+            }
+          ]
+        },
+        {
+          id: "voice", name: "声音克隆", note: "只留免费版：就是给你做的那个声音克隆用的 OmniVoice；只克隆自己或已获授权的声音",
+          subs: [
+            {
+              name: "声音克隆平台",
+              sites: [
+                {
+                  name: "OmniVoice 声音克隆 · 免费版", url: "https://huggingface.co/spaces/k2-fsa/OmniVoice", domain: "huggingface.co/spaces/k2-fsa/OmniVoice",
+                  badge: "ok", badgeText: "免费 · 已打开",
+                  desc: "给你做的那个声音克隆空间用的就是它：k2-fsa 开源模型的官方在线版，3–10 秒参考音就能克隆音色，支持 600+ 语言，还能按描述设计音色（性别、年龄、方言等）。",
+                  price: "免费（公共 ZeroGPU 额度）",
+                  pays: ["免费"],
+                  caveat: "免费额度有限，用完要等或登录 HF 账号；公开 Space 别传私密语音。"
+                }
+              ]
+            }
+          ],
+          footnotes: [
+            {
+              title: "使用提醒",
+              items: [
+                "克隆声音只用<b>本人或已获明确授权</b>的声音；拿别人声音做诈骗、造谣、冒充属于违法，平台和法律都查。",
+                "克隆素材要用干净人声，带背景音会走调；参考音 3–10 秒就够。"
+              ]
+            }
+          ]
+        },
+        {
+          id: "resources", name: "资源", note: "实用站点收藏，这一类会持续往里加",
+          subs: [
+            {
+              name: "站点",
+              sites: [
+                {
+                  name: "BlueV · 免费 AI 大模型额度汇总", url: "https://bluev.fun/free-tokens", domain: "bluev.fun/free-tokens",
+                  badge: "ok", badgeText: "已核实 · 已打开",
+                  desc: "汇总全网能免费领的 AI 大模型额度，按官方价折算成人民币标价，大厂和额度多的排在前面，找免费额度先看它。",
+                  price: "免费",
+                  pays: ["免费"],
+                  caveat: ""
+                },
+                {
+                  name: "MockAddress · 美国免税州地址生成器", url: "https://mockaddress.com/", domain: "mockaddress.com",
+                  badge: "ok", badgeText: "已核实 · 已打开",
+                  desc: "一键生成美国五大免税州（AK/DE/MT/NH/OR）的地址、邮编、电话等信息，数据基于美国人口普查局与 USPS 公开数据，免注册、浏览器本地生成，可批量导出 JSON/CSV。",
+                  price: "免费",
+                  pays: ["免费"],
+                  caveat: "生成的是示例数据，只适合表单格式测试和开发调试；注册真实账户请用合法真实地址，别拿它规避平台规则。"
+                },
+                {
+                  name: "FreePhoneNum · 美国临时号码收短信", url: "https://freephonenum.com/us/receive-sms/2027599156", domain: "freephonenum.com",
+                  badge: "ok", badgeText: "已核实 · 已打开",
+                  desc: "免费美国临时号码 +1 202-759-9156 的在线收件箱，验证码短信直接在网页上看，核实时页面有 15 条近期短信。",
+                  price: "免费",
+                  pays: ["免费"],
+                  caveat: "短信内容全网公开可见，只适合临时测试，千万别用来绑重要账号或收敏感验证码。"
+                },
+                {
+                  name: "Global Access · 免费节点订阅", url: "https://zmxoo.xyz/", domain: "zmxoo.xyz",
+                  badge: "ok", badgeText: "已核实 · 已打开",
+                  desc: "公益免费节点订阅：Clash（Meta/Mihomo）和小火箭 Shadowrocket 都能一键导入，多地区节点、自动规则分流，站方称长期维护、持续更新。",
+                  price: "免费",
+                  pays: ["免费"],
+                  caveat: "免费公益节点速度和稳定性看运气，别在上面传敏感数据或登重要账号。"
+                },
+                {
+                  name: "看剧AI · KANJU.AI", url: "https://kanju57.com", domain: "kanju57.com",
+                  badge: "ok", badgeText: "已核实 · 已打开",
+                  desc: "免费在线看剧：电视剧、动漫、综艺、电影都有，更新跟得紧（核实时电视剧 69 部、动漫 85 部、电影 442 部），还有韩剧、日剧专区。",
+                  price: "免费",
+                  pays: ["免费"],
+                  caveat: "站内标注永久域名 kanju.ai，这个域名打不开时换永久域名试试。"
+                },
+                {
+                  name: "Gazes · 注视影视", url: "https://gazes.store", domain: "gazes.store",
+                  badge: "ok", badgeText: "已核实 · 已打开",
+                  desc: "综合影视站，电影、电视剧资源都有，国产剧、国漫、番剧、美剧都全，带豆瓣评分，适合日常追剧。",
+                  price: "免费",
+                  pays: ["免费"],
+                  caveat: ""
+                },
+                {
+                  name: "LIBVIO", url: "https://libvio.pw", domain: "libvio.pw",
+                  badge: "ok", badgeText: "已核实 · 已打开",
+                  desc: "老牌影视站，电影、美剧、日韩剧、综艺、动漫都有，高清资源比较丰富，更新实时跟进。",
+                  price: "免费",
+                  pays: ["免费"],
+                  caveat: "站内提示网盘分享随时可能停止，资源失效可邮件反馈 help@libvio.com。"
+                },
+                {
+                  name: "NO视频", url: "https://novipnoad.ca", domain: "novipnoad.ca",
+                  badge: "ok", badgeText: "已核实 · 已打开",
+                  desc: "主打海外影视，美剧、韩剧、日剧和海外电影比较全，多带官方中字，还有泰剧、动画和音乐专区。",
+                  price: "免费",
+                  pays: ["免费"],
+                  caveat: ""
+                },
+                {
+                  name: "FreeOK", url: "https://1234yy.cc", domain: "1234yy.cc",
+                  badge: "user", badgeText: "你提供 · 可打开",
+                  desc: "综合型影视站，电影、电视剧、动漫等都能找，适合当备用站。",
+                  price: "免费",
+                  pays: ["免费"],
+                  caveat: ""
+                },
+                {
+                  name: "CactusTV · 免费高清影视", url: "https://cctv.bi8bo.cyou", domain: "cctv.bi8bo.cyou",
+                  badge: "ok", badgeText: "已核实 · 已打开",
+                  desc: "免费高清影视在线观看站，首页有「今日精选」和「今晚看什么」推荐，适合日常找片看剧。",
+                  price: "免费",
+                  pays: ["免费"],
+                  caveat: ""
+                }
+              ]
+            }
+          ],
+          footnotes: []
+        }
+      ];
 
- /* ---------------- 国内 · 支付银行 ---------------- */
- {n:'支付宝碰一下红包', r:'cn', c:'pay', f:'完全免费', get:'线下付款用「碰一下」或扫码领红包，常出 2–5 元无门槛红包，粉丝中心还能自选红包叠加。缺点是有效期只有 24 小时，领了当天用掉。', how:'<b>入口：</b>支付宝 App 首页「碰一下红包」/ 扫商家红包码；详细玩法见总表。', url:'https://acmefree.com/posts/payment-app-daily-perks-2026/', ul:'支付羊毛总表', tags:'支付宝 红包 碰一下 线下支付'},
- {n:'微信支付 · 银行立减金', r:'cn', c:'pay', f:'完全免费', get:'各家银行为了让你绑卡长期送微信立减金：如浦发借记卡首绑快捷支付每月领 9–15 元券包（至 2026-12-31）、平安每周三抽 1.08–88.88 元立减金。', how:'<b>入口：</b>对应银行 App 内搜活动名领取，立减金在微信卡包里，付款时自动抵扣，注意 3–30 天有效期。', url:'https://acmefree.com/posts/payment-app-daily-perks-2026/', ul:'支付羊毛总表', tags:'微信支付 立减金 银行 绑卡 浦发 平安'},
- {n:'云闪付 62VIP', r:'cn', c:'pay', f:'低价回本', get:'年费 62 元，每月领 1 张 6 元无门槛券（还款/话费/缴费/购物任选场景），一年拿回 72 元，是三家支付会员里唯一能提前算清回本账的。前提：每月记得手动领。', how:'<b>入口：</b>云闪付 App 搜「62VIP」开通，每月 1 号后去领当月券。', url:'https://acmefree.com/posts/payment-app-daily-perks-2026/', ul:'支付羊毛总表', tags:'云闪付 62VIP 会员 回本 话费券'},
- {n:'云闪付周周开好礼 + 超级星期五', r:'cn', c:'pay', f:'完全免费', get:'「有礼臻享家·周周开好礼」每周抽奖：一等奖 180 元电影卡、二等奖 10 元红包、三等奖 2 元红包（每周 15 万份）；「超级星期五」每周五免费开箱得 0.5–5 元红包。', how:'<b>入口：</b>云闪付 App 搜「有礼臻享家」；周五开箱别错过。', url:'https://acmefree.com/posts/payment-app-daily-perks-2026/', ul:'支付羊毛总表', tags:'云闪付 抽奖 免费红包 星期五'},
- {n:'政府消费券', r:'cn', c:'pay', f:'完全免费', get:'金额最大的隐藏羊毛：各地政府在云闪付/支付宝发放的餐饮、零售、家电消费券，常见满 200 减 50 这类档位，只认发放地区、名额靠抢。', how:'<b>入口：</b>云闪付 App 首页看本地消费券专区，或搜本地宝/本地政府公众号的发券通知。', tags:'消费券 政府补贴 云闪付 支付宝 地方'},
- {n:'各大银行 App 优惠总表', r:'cn', c:'pay', f:'免费看', get:'工行、农行、建行、中行、兴业、邮储、浦发、民生、光大的当期活动全表：京东/淘宝满减、缴费立减、12306 满 100 减 15、还款立减等，按银行排好带截止日。', how:'<b>用法：</b>先按自己有的卡查活动，再回对应银行 App 搜活动名领取。', url:'https://xianbao-mirror.vercel.app/xinzuanba/7450804.html', dom:'线报酷', tags:'银行 工行 农行 建行 满减 总表'},
+      var main = document.getElementById("main");
+      var chipsEl = document.getElementById("chips");
+      var countEl = document.getElementById("count");
+      var emptyEl = document.getElementById("empty");
+      var activeCat = "all";
 
- /* ---------------- 国内 · 出行生活 ---------------- */
- {n:'数码国补 15%（手机/平板/手表）', r:'cn', c:'life', f:'限时活动', get:'国家补贴：买手机、平板、手表、手环按售价补 15%，每件最高补 500 元，支付时直接立减、不是返现。每人每类限 1 件。', how:'<b>入口：</b>美团 App 搜「国家补贴」领所在城市的资格券（有效期 14 天），下单必须用云闪付绑 62 开头银行卡支付。', url:'https://source.meituan.com/flash-sale/national-subsidy-month', dom:'meituan.com', tags:'国补 手机 平板 立减 云闪付'},
- {n:'12306 购票立减（云闪付）', r:'cn', c:'life', f:'完全免费', get:'多家银行轮流在 12306 做云闪付满减，如满 100 减 15、满 100 减 10，月限 1 次，买火车票前换云闪付付款就能省一杯奶茶钱。', how:'<b>入口：</b>12306 下单选云闪付支付；当期哪家银行有活动查左侧「银行优惠总表」。', url:'https://xianbao-mirror.vercel.app/xinzuanba/7450804.html', dom:'线报酷', tags:'12306 火车票 云闪付 立减 出行'},
- {n:'生活缴费立减（水电燃气/话费）', r:'cn', c:'life', f:'完全免费', get:'银行 App 缴费专区的常驻小羊毛：如光大缴费满 50 减 3.8、兴业生活缴费满 50 减 4、云闪付 62VIP 券也能抵缴费，每月顺手薅几块。', how:'<b>入口：</b>各银行 App 搜「缴费」进生活缴费页，先领券再缴，别直接缴。', tags:'缴费 话费 水电 银行 立减'},
+      function el(tag, cls, text) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text != null) e.textContent = text;
+        return e;
+      }
 
- /* ---------------- 国内 · AI ---------------- */
- {n:'DeepSeek', r:'cn', c:'aicn', f:'完全免费', get:'国产推理之王：网页版和 App 免费，深度思考、数学、写代码、联网搜索都强，长上下文百万级。日常难题和代码问题首选它。', how:'<b>入口：</b>浏览器打开 chat.deepseek.com 或装 App，登录即用。', url:'https://chat.deepseek.com', dom:'chat.deepseek.com', tags:'AI 推理 代码 免费 国产 deepseek'},
- {n:'豆包', r:'cn', c:'aicn', f:'完全免费', get:'字节跳动出品：日常问答、写文案、生图、做 PPT 都行，聊天/写作/生图等基础功能官方明确永久免费，不登录也能打开试用。', how:'<b>入口：</b>doubao.com 或豆包 App；高算力的 AI 视频等进阶功能才收费。', url:'https://www.doubao.com', dom:'doubao.com', tags:'AI 文案 生图 PPT 字节 免费'},
- {n:'Kimi', r:'cn', c:'aicn', f:'免费额度', get:'月之暗面出品，长文档阅读起家：超长 PDF、论文、合同一次读完出摘要，适合学生和做研究的人。有免费额度，重度使用有会员。', how:'<b>入口：</b>kimi.com 或 Kimi App，把文件直接拖进去提问。', url:'https://www.kimi.com', dom:'kimi.com', tags:'AI 长文档 PDF 论文 阅读'},
- {n:'千问（原通义千问）', r:'cn', c:'aicn', f:'完全免费', get:'阿里出品：办公写作、读文件、阿里生态联动强，基础对话免费，C 端目前仍以免费为主。Qwen 开源模型也是开发者圈的热门选择。', how:'<b>入口：</b>qianwen.com（老地址 tongyi.com 会自动跳转）或千问 App。', url:'https://www.qianwen.com', dom:'qianwen.com', tags:'AI 阿里 通义 办公 写作'},
- {n:'腾讯元宝', r:'cn', c:'aicn', f:'完全免费', get:'腾讯出品，C 端完全免费、暂无收费动作。泡在微信生态里的人最顺手：公众号文章、微信里的文件丢给它总结很方便。', how:'<b>入口：</b>应用商店搜「腾讯元宝」装 App，或用网页版。', tags:'AI 腾讯 微信 总结 免费'},
- {n:'国内免费 AI 工具大全（攻略）', r:'cn', c:'aicn', f:'免费看', get:'2026 年国内能直接打开的免费 AI 汇总：每家最适合干什么、免费到什么程度，一张表对比完，帮你决定手机里留哪 2–3 个。', how:'<b>用法：</b>推理代码用 DeepSeek、日常文案生图用豆包、读长文档用 Kimi，这是攻略给的省事组合。', url:'https://www.91yun.co/archives/77509', dom:'91yun.co', tags:'AI 汇总 对比 攻略 国产'},
+      function renderCard(s) {
+        var card = el("article", "card");
+        card.setAttribute("data-search", (s.name + " " + s.domain + " " + s.desc + " " + (s.price || "")).toLowerCase());
 
- /* ---------------- 国外 · AI 对话 ---------------- */
- {n:'ChatGPT 免费版', r:'gl', c:'ai', f:'免费额度', get:'免费版日常文字聊天不限量，上传文件、生图、语音、深度研究各有单独限额。功能最全的免费 AI，缺点是免费版可能出现广告。', how:'<b>入口：</b>官网 chatgpt.com 注册即用（需海外网络）。', url:'https://chatgpt.com', dom:'chatgpt.com', tags:'AI ChatGPT OpenAI 对话 免费'},
- {n:'Google Gemini 免费版', r:'gl', c:'ai', f:'免费额度', get:'免费功能最丰富的一家：Deep Research 深度研究、Gemini Live 语音、生图、Canvas 都给免费版，还自带每个谷歌账号 15GB 存储。额度每 5 小时刷新、另有周上限。', how:'<b>入口：</b>gemini.google.com 用谷歌账号登录（需海外网络）。额度详情见对比页。', url:'https://universaldigitalassistant.com/guides/free-ai-assistants-compared/', ul:'免费额度对比', tags:'AI Gemini Google 深度研究 免费'},
- {n:'Claude 免费版', r:'gl', c:'ai', f:'免费额度', get:'写作和分析最稳的一家：免费版能联网搜索、建文件跑代码、跨对话记忆、连外部应用，且官方承诺不放广告。代价是额度紧：每 5 小时刷新一轮、另有周上限。', how:'<b>入口：</b>claude.ai 注册（需海外网络）。额度详情见对比页。', url:'https://universaldigitalassistant.com/guides/free-ai-assistants-compared/', ul:'免费额度对比', tags:'AI Claude 写作 代码 无广告'},
- {n:'Perplexity 免费版', r:'gl', c:'ai', f:'免费额度', get:'带出处的 AI 搜索：普通搜索基本不限量，每天另有 3 次 Pro 深度搜索。查资料、写带引用的作业和报告时比普通聊天机器人靠谱。', how:'<b>入口：</b>perplexity.ai 注册即用（需海外网络）。', url:'https://ai4chat.co/free-ai-models', ul:'免费额度对比', tags:'AI 搜索 Perplexity 引用 研究'},
- {n:'Microsoft Copilot 免费版', r:'gl', c:'ai', f:'免费额度', get:'微软的免费 AI：和 Windows、Edge、Office 生态打通，日常问答和生图免费，适合本来就用微软全家桶的人顺手用。', how:'<b>入口：</b>copilot.microsoft.com 或 Windows 自带的 Copilot。', url:'https://ai4chat.co/free-ai-models', ul:'免费额度对比', tags:'AI Copilot 微软 Windows 免费'},
- {n:'Meta AI', r:'gl', c:'ai', f:'完全免费', get:'Meta 的免费助手，嵌在 Instagram、WhatsApp、Messenger 里，日常闲聊、问答、生图不用额外装 App，在海外社交 App 里随手就能调出来。', how:'<b>入口：</b>meta.ai 或在 IG/WhatsApp 里点 Meta AI 图标（需海外网络）。', url:'https://toolradar.com/guides/best-free-ai-chatbots', ul:'免费额度对比', tags:'AI MetaAI 社交 免费'},
- {n:'Grok 免费试用', r:'gl', c:'ai', f:'免费试用', get:'xAI 的助手，免费可试用、不用绑卡，风格更放得开，和 X（推特）上的实时动态结合紧密，适合看海外热点时顺手问。', how:'<b>入口：</b>grok.com 或 X App 内入口（需海外网络）。', url:'https://toolradar.com/guides/best-free-ai-chatbots', ul:'免费额度对比', tags:'AI Grok xAI 推特 免费'},
+        var top = el("div", "card-top");
+        top.appendChild(el("h3", null, s.name));
+        var b = el("span", "badge " + s.badge, s.badgeText);
+        top.appendChild(b);
+        card.appendChild(top);
 
- /* ---------------- 国外 · AI 绘画设计 ---------------- */
- {n:'Leonardo.Ai', r:'gl', c:'img', f:'免费额度', get:'免费版每天送 150 个 tokens（约够生 30–70 张图），且免费版作品可商用，是目前最像 Midjourney 的免费替代，风格和模型控制很细。', how:'<b>入口：</b>leonardo.ai 注册，每天 tokens 自动刷新，别攒着。', url:'https://www.claudecodestack.com/free-ai', ul:'免费 AI 工具集', tags:'AI绘画 生图 Leonardo 商用 免费'},
- {n:'Canva 可画 · Magic Studio', r:'gl', c:'img', f:'免费额度', get:'不会设计的人做图最快的一家：300 万+模板加 AI 生图、AI 写作、Magic Design 一键排版，海报、简历、社交图全搞定，免费版额度日常够用。', how:'<b>入口：</b>canva.com 注册免费版，AI 功能在编辑器里直接调。', url:'https://www.claudecodestack.com/free-ai', ul:'免费 AI 工具集', tags:'设计 Canva 海报 模板 AI生图'},
- {n:'Microsoft Designer', r:'gl', c:'img', f:'完全免费', get:'微软的免费设计生成器：DALL·E 驱动，微软账号登录就能无限生图，做社交图和配图不用花一分钱，是被低估的免费生图入口。', how:'<b>入口：</b>designer.microsoft.com 用微软账号登录。', url:'https://www.freeaitoolscafe.com/2026/05/free-ai-design-tools-2026.html', ul:'免费设计工具榜', tags:'AI生图 微软 Designer 免费 无限'},
- {n:'Figma 免费版 + Figma AI', r:'gl', c:'img', f:'免费额度', get:'UI 设计行业标准工具：免费 Starter 版能做真实项目，自带 AI 辅助排版、内容填充和设计转代码，做产品原型、界面稿都靠它。', how:'<b>入口：</b>figma.com 注册免费版，个人项目足够用。', url:'https://www.freeaitoolscafe.com/2026/05/free-ai-design-tools-2026.html', ul:'免费设计工具榜', tags:'UI Figma 设计 原型 免费'},
- {n:'Ideogram', r:'gl', c:'img', f:'免费额度', get:'生图里文字排版最准的一家：海报、Logo、带字的宣传图不容易出乱码，每天有免费生成次数，做带字设计先试它。', how:'<b>入口：</b>ideogram.ai 注册，每天领免费额度。', url:'https://axis-intelligence.com/best-ai-graphic-design-tools-2026-tested/', ul:'设计工具实测榜', tags:'AI生图 海报 Logo 文字 Ideogram'},
- {n:'Adobe Firefly', r:'gl', c:'img', f:'免费额度', get:'Adobe 的生图：训练数据版权干净、商用最省心，免费版每月给少量生成额度，适合对商用版权敏感的设计和商单。', how:'<b>入口：</b>firefly.adobe.com 用 Adobe 账号登录领免费额度。', url:'https://www.aitechworlds.com/category/ai-technology/ai-tool-collections/ai-tools-designers-video-creators/', ul:'设计工具合集', tags:'AI生图 Adobe Firefly 商用 版权'},
+        card.appendChild(el("div", "domain", s.domain));
+        card.appendChild(el("p", "desc", s.desc));
 
- /* ---------------- 国外 · VPN 节点 ---------------- */
- {n:'Proton VPN 免费版', r:'gl', c:'vpn', f:'完全免费', get:'免费 VPN 里的天花板：不限流量、不限速、无广告、不用绑卡，10 个国家节点（美/日/荷/新加坡/加拿大等），瑞士公司、开源客户端、年年过独立无日志审计。免费版限 1 台设备、节点自动分配。', how:'<b>入口：</b>点右侧官方链接下载，邮箱注册即用。', url:'https://protonvpn.com/free-vpn/download', dom:'protonvpn.com 官方', tags:'VPN 免费节点 不限流量 Proton 无日志'},
- {n:'Windscribe 免费版', r:'gl', c:'vpn', f:'免费额度', get:'每月 10GB 流量（验证邮箱后；不验证只有 2GB）、10–11 个地区节点、设备数不限，自带 R.O.B.E.R.T. 广告/追踪拦截。无日志声明被真实法庭案件验证过。', how:'<b>入口：</b>windscribe.com 注册后验证邮箱，把额度从 2GB 升到 10GB。', url:'https://unstore.io/discover/best-free-vpn-alternatives/', ul:'免费 VPN 对比', tags:'VPN Windscribe 10GB 节点 拦截广告'},
- {n:'Cloudflare WARP（1.1.1.1）', r:'gl', c:'vpn', f:'完全免费', get:'零注册、免费、无流量上限：装上 1.1.1.1 App 开 WARP 模式，流量走 Cloudflare 全球网络加密加速。注意它没有选国家功能，出口位置自动就近分配，不适合需要指定地区的场景。', how:'<b>入口：</b>应用商店搜「1.1.1.1」装官方 App，模式切到 WARP。', url:'https://www.websiteunblock.net/guides/cloudflare-warp-guide/', ul:'WARP 使用指南', tags:'VPN WARP Cloudflare 免费 加速 无需注册'},
- {n:'TunnelBear 免费版', r:'gl', c:'vpn', f:'免费额度', get:'每月 2GB 流量但有 47 个国家可选，适合偶尔需要某个特定国家节点、或公共 WiFi 下临时加密一下的场景。客户端简单、有独立审计。', how:'<b>入口：</b>tunnelbear.com 注册，每月额度自动重置。', url:'https://bestforandroid.com/free-vpn-myths-and-truths/', ul:'免费 VPN 真相', tags:'VPN TunnelBear 节点 临时用'},
- {n:'Psiphon 赛风', r:'gl', c:'vpn', f:'完全免费', get:'专为突破网络封锁设计的免费代理工具，老牌开源项目，在严格网络环境下成功率口碑较好。免费版带广告、速度一般，应急用。', how:'<b>入口：</b>psiphon.ca 官网下载，注意只下官网和官方应用商店版本。', url:'https://unstore.io/discover/best-free-vpn-alternatives/', ul:'免费 VPN 对比', tags:'VPN Psiphon 赛风 代理 应急'},
- {n:'hide.me 免费版', r:'gl', c:'vpn', f:'完全免费', get:'不限流量的免费 VPN 之一，无广告，适合轻度使用；缺点是速度偏慢、高峰期明显，只适合浏览网页这类轻任务。', how:'<b>入口：</b>hide.me 官网注册免费版。对比评测见右侧链接。', url:'https://bestforandroid.com/free-vpn-apps/', ul:'免费 VPN 实测', tags:'VPN hideme 不限流量 免费'},
+        if (s.price) {
+          var p = el("div", "price");
+          var bl = el("b", null, "价格 "); p.appendChild(bl);
+          p.appendChild(document.createTextNode(s.price));
+          card.appendChild(p);
+        }
+        if (s.pays && s.pays.length) {
+          var pw = el("div", "pays");
+          pw.appendChild(el("span", "lbl", "支付"));
+          s.pays.forEach(function (pay) {
+            var dim = pay.indexOf("?") >= 0 || pay === "免费";
+            pw.appendChild(el("span", "pay" + (dim && pay !== "免费" ? " dim" : ""), pay.replace("?", "（未证实）")));
+          });
+          card.appendChild(pw);
+        }
+        if (s.caveat) card.appendChild(el("div", "caveat", s.caveat));
 
- /* ---------------- 国外 · 云服务器 ---------------- */
- {n:'Oracle Cloud 甲骨文 Always Free', r:'gl', c:'cloud', f:'永久免费', get:'最强的真·永久免费服务器：2 核 ARM + 12GB 内存常驻（另有 2 台 AMD 小鸡），200GB 硬盘、每月 10TB 出站流量，跑网站、Docker、自建服务都够。2026 年 6 月额度已从 4 核 24G 砍半，以此为准。', how:'<b>入口：</b>点官方链接注册，需绑卡验证（不扣费）；主区域选定不能改，闲置会被回收，重要数据备份。', url:'https://www.oracle.com/uk/cloud/free/', dom:'oracle.com 官方', tags:'VPS 云服务器 甲骨文 Oracle 永久免费 ARM'},
- {n:'Google Cloud 免费层', r:'gl', c:'cloud', f:'永久免费', get:'永久免费 1 台 e2-micro 小服务器（1GB 内存、30GB 硬盘，仅美国 3 个区域），另有新用户 $300 / 90 天试用额度。配置小，适合跑轻量脚本、代理和学习 GCP。', how:'<b>入口：</b>cloud.google.com 注册，需绑卡；对比详情见右侧攻略。', url:'https://klymentiev.com/blog/free-vps', ul:'免费 VPS 对比', tags:'VPS Google GCP 免费层 e2micro'},
- {n:'AWS 免费层（新账号）', r:'gl', c:'cloud', f:'限时额度', get:'2025 年 7 月起新规：新账号送 $100 额度、做新手任务再赚 $100，合计最高 $200，6 个月内用完或到期账号自动关闭。不是老的「12 个月免费」了，别按旧攻略操作。', how:'<b>入口：</b>aws.amazon.com 注册，需绑卡；第一件事先设账单报警防超额扣费。', url:'https://klymentiev.com/blog/free-vps', ul:'免费 VPS 对比', tags:'VPS AWS 亚马逊 额度 限时'},
- {n:'Azure 免费账户', r:'gl', c:'cloud', f:'限时额度', get:'新用户 $200 额度（30 天内用）+ 12 个月每月 750 小时的 B 系列小服务器（B1s / ARM / AMD 三选），学 Azure 或微软生态练手够用。', how:'<b>入口：</b>azure.microsoft.com 注册，需绑卡验证；$200 额度 30 天就过期，先想好用在哪。', url:'https://www.toolbistro.com/radar/free-vps', ul:'免费 VPS 对比', tags:'VPS Azure 微软 额度 限时'},
+        var a = el("a", "go", "打开网站 ↗");
+        a.href = s.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+        card.appendChild(a);
+        return card;
+      }
 
- /* ---------------- 国外 · 开发者 ---------------- */
- {n:'GitHub 免费版', r:'gl', c:'dev', f:'完全免费', get:'公开/私有仓库不限量、协作者不限量，每月 2000 分钟 Actions CI、500MB 包存储，还带 GitHub Pages 免费托管静态站。开发者免费层里的地基。', how:'<b>入口：</b>github.com 注册即用；各平台额度横评见右侧链接。', url:'https://kurums.com/free-developer-tools-hosting/?v=653f5ac96a69', ul:'开发者免费额度榜', tags:'GitHub 代码 CI 免费 仓库'},
- {n:'Cloudflare Pages + Workers', r:'gl', c:'dev', f:'完全免费', get:'免费额度最离谱的托管：Pages 带宽不限量、每月 500 次构建；Workers 每天 10 万次请求，还送 D1 数据库、KV、R2 存储。不绑卡、可商用、永不休眠。', how:'<b>入口：</b>dash.cloudflare.com 注册，连 GitHub 仓库自动部署。', url:'https://kurums.com/free-developer-tools-hosting/?v=653f5ac96a69', ul:'开发者免费额度榜', tags:'Cloudflare 托管 建站 Serverless 免费'},
- {n:'Vercel Hobby', r:'gl', c:'dev', f:'免费额度', get:'前端部署体验最好：每月 100GB 流量、100 万次函数调用，推代码自动出预览链接。注意条款：Hobby 只许个人非商用，拿它跑商业站要升 Pro。', how:'<b>入口：</b>vercel.com 用 GitHub 登录即部署。', url:'https://www.plobikit.com/collection/platforms', ul:'免费平台合集', tags:'Vercel Nextjs 部署 前端 免费'},
- {n:'Netlify 免费版', r:'gl', c:'dev', f:'免费额度', get:'每月 300 积分（约 15GB 流量）、自定义域名 + SSL、表单功能免费。和 Vercel 的关键区别：免费版没有非商用限制，带广告/联盟链接的个人站用它更稳。', how:'<b>入口：</b>netlify.com 注册，连仓库一键部署。', url:'https://www.plobikit.com/collection/platforms', ul:'免费平台合集', tags:'Netlify 建站 托管 免费 商用'},
- {n:'Supabase 免费版', r:'gl', c:'dev', f:'免费额度', get:'开源版 Firebase：免费给 Postgres 数据库、登录鉴权、文件存储和实时订阅，做 App/小程序后端不用自己搭服务器。注意免费项目闲置一周会被暂停，访问时自动唤醒。', how:'<b>入口：</b>supabase.com 注册建项目，个人练手和小型产品够用。', url:'https://www.plobikit.com/collection/platforms', ul:'免费平台合集', tags:'Supabase 数据库 后端 免费 Firebase替代'},
- {n:'GitHub Pages', r:'gl', c:'dev', f:'完全免费', get:'最简单的免费静态托管：把 HTML 推到仓库就能上线，单站约 1GB、每月 100GB 流量软上限。适合个人主页、文档、作品集；条款不允许拿它跑电商类商业站。', how:'<b>入口：</b>仓库 Settings → Pages 开启，选分支即发布。', url:'https://getpack.fr/en/blog/deployer-son-premier-site/', ul:'四家免费托管对比', tags:'GitHubPages 静态站 博客 免费托管'},
+      CATS.forEach(function (cat) {
+        var sec = el("section", "cat");
+        sec.id = "cat-" + cat.id;
+        sec.setAttribute("data-cat", cat.id);
 
- /* ---------------- 国外 · 学习 ---------------- */
- {n:'freeCodeCamp', r:'gl', c:'learn', f:'完全免费', get:'真·全免费学编程：网页开发、JavaScript、Python、数据库全套交互课程，做完项目直接拿免费认证证书，没有任何付费墙。', how:'<b>入口：</b>freecodecamp.org 注册开学，认证需要完成 5 个项目。', url:'https://onlinecourseing.com/best-free-online-courses/', ul:'免费课程总榜', tags:'编程 免费课程 证书 freeCodeCamp 代码'},
- {n:'Khan Academy 可汗学院', r:'gl', c:'learn', f:'完全免费', get:'非营利、零广告、全免费：数学、科学、经济、历史从小学到大学预科，还有 SAT/GED 备考。给孩子补课和自己补基础都合适，不发证书。', how:'<b>入口：</b>khanacademy.org 打开就学，不用绑卡。', url:'https://myhappythanks.com/blogs/trackerwiki/free-online-learning', ul:'免费学习地图', tags:'可汗学院 数学 免费课程 备考'},
- {n:'MIT OpenCourseWare', r:'gl', c:'learn', f:'完全免费', get:'MIT 把大量真实课程的讲义、课件、作业、考试题全部公开免费，不用注册、没有期限。适合自学硬核理工科和查一门课的完整知识框架。', how:'<b>入口：</b>ocw.mit.edu 按课程编号或关键词搜，只有材料、没有学分和老师答疑。', url:'https://myhappythanks.com/blogs/trackerwiki/free-online-learning', ul:'免费学习地图', tags:'MIT 公开课 大学 免费 自学'},
- {n:'Harvard CS50x', r:'gl', c:'learn', f:'完全免费', get:'哈佛最有名的计算机入门课 CS50：课程全免费，通过后能拿免费的 CS50 证书（edX 上的官方认证证书另收费）。零基础转码的经典起点。', how:'<b>入口：</b>cs50.harvard.edu 报名，按周跟着做 problem set。', url:'https://onlinecourseing.com/best-free-online-courses/', ul:'免费课程总榜', tags:'CS50 哈佛 计算机 免费 证书'},
- {n:'edX 免费旁听', r:'gl', c:'learn', f:'免费旁听', get:'哈佛、MIT 等名校课程的免费旁听通道：能看视频和阅读材料（限时），但没有批改、没有证书。适合先免费试听判断一门课值不值得深入。', how:'<b>入口：</b>edx.org 选课时选 Audit（旁听）轨道，别误点付费认证轨道。', url:'https://onlinecourseing.com/best-free-online-courses/', ul:'免费课程总榜', tags:'edX 旁听 名校 免费课程'},
- {n:'Coursera 免费预览', r:'gl', c:'learn', f:'免费预览', get:'规则已变（2025 年 8 月起）：大多数课只免费开放第一模块预览，完整课程和证书要付费或申请助学金。把它当「试听 + 挑课」工具用，别指望整门白嫖。', how:'<b>入口：</b>coursera.org 进课程页点 Preview；预算为零可申请 Financial Aid。', url:'https://edubracket.com/articles/best-free-online-courses-2026', ul:'免费课程实测榜', tags:'Coursera 试听 大学课程 助学金'},
- {n:'HubSpot Academy + Google Skillshop', r:'gl', c:'learn', f:'完全免费', get:'少数「课程 + 证书都免费」的地方：HubSpot 的营销/销售/客服认证、Google Skillshop 的广告与分析认证，证书能挂 LinkedIn，找运营、营销类工作时是实打实的加分项。', how:'<b>入口：</b>academy.hubspot.com / skillshop.google.com 注册开学考证。', url:'https://onlinecourseing.com/best-free-online-courses/', ul:'免费课程总榜', tags:'证书 营销 HubSpot Google 免费 求职'},
+        var head = el("div", "cat-head");
+        head.appendChild(el("h2", null, cat.name));
+        head.appendChild(el("span", "cat-note", cat.note));
+        sec.appendChild(head);
 
- /* ---------------- 国外 · 存储邮箱 ---------------- */
- {n:'Google 账号 15GB 免费存储', r:'gl', c:'tool', f:'完全免费', get:'每个谷歌账号自带 15GB，Gmail、云盘、相册共用。不够用时最省钱的办法是多注册一个账号分开存，而不是急着买扩容。', how:'<b>入口：</b>注册谷歌账号即有；drive.google.com 左侧能看剩余空间。', tags:'网盘 存储 Google 云盘 免费 15GB'},
- {n:'Proton Mail 免费版', r:'gl', c:'tool', f:'免费额度', get:'瑞士加密邮箱，和 Proton VPN 同一家：端到端加密、无广告追踪，免费版日常收发够用。注册海外服务时拿它当专用邮箱，干净又不暴露主邮箱。', how:'<b>入口：</b>应用商店搜「Proton Mail」或官网注册免费版。', tags:'邮箱 加密 Proton 隐私 免费'}
-];
-var DAILY=[
-  {t:'领外卖券再下单', s:'美团神券 / 淘宝闪购吃货卡 / 京东每日券', q:'外卖'},
-  {t:'支付宝碰一下红包', s:'线下付款前先领，2–5 元当天有效', q:'碰一下'},
-  {t:'云闪付签到 + 开箱', s:'周五别忘「超级星期五」免费开箱', q:'云闪付'},
-  {t:'查银行立减金', s:'微信卡包看立减金，快过期的先用掉', q:'立减金'},
-  {t:'Leonardo 每日生图额度', s:'150 tokens 每天刷新，不用就作废', q:'Leonardo'},
-  {t:'免费节点保号', s:'Proton 不限流量 / Windscribe 每月 10GB', q:'VPN'}
-];
-var state={region:'all',group:'all',cat:'all',q:'',view:'grid'};
-var sectionsEl=document.getElementById('sections');
-var navEl=document.getElementById('navList');
-var emptyEl=document.getElementById('emptyState');
-var resultLine=document.getElementById('resultLine');
-var mainEl=document.getElementById('mainEl');
-document.getElementById('heroStats').innerHTML='<span class="stat"><b>'+ITEMS.length+'</b> 条资源</span><span class="stat"><b>'+GROUPS.length+'</b> 大类 · '+CATS.length+' 小类</span><span class="stat">2026-11 核验</span><span class="stat">不用登录</span>';
-function catOf(k){for(var i=0;i<CATS.length;i++) if(CATS[i].k===k) return CATS[i]; return null;}
-function groupOf(k){for(var i=0;i<GROUPS.length;i++) if(GROUPS[i].k===k) return GROUPS[i]; return null;}
-function badge(region,f){
-  var rb=region==='cn'?'<span class="badge b-cn">国内</span>':'<span class="badge b-gl">国外</span>';
-  var fb=(f==='完全免费'||f==='免费使用'||f==='免费看')?'<span class="badge b-free">'+f+'</span>':(f==='低价回本'||f==='低价')?'<span class="badge b-cheap">'+f+'</span>':'<span class="badge b-quota">'+f+'</span>';
-  return rb+fb;
-}
-function matches(it){
-  if(state.q){var hay=(it.n+' '+it.get+' '+(it.tags||'')).toLowerCase(); if(hay.indexOf(state.q.toLowerCase())===-1) return false;}
-  if(state.region!=='all'&&it.r!==state.region) return false;
-  if(state.cat!=='all'&&it.c!==state.cat) return false;
-  if(state.group!=='all'){var c=catOf(it.c); if(!c||c.g!==state.group) return false;}
-  return true;
-}
-function cardHTML(it){
-  var foot;
-  if(it.url){ foot='<a class="golink" href="'+it.url+'" target="_blank" rel="noopener">'+(it.ul||'去领取')+' →</a>'+(it.dom?'<span class="domain">'+it.dom+'</span>':'')+'<button class="copybtn" type="button" data-url="'+it.url+'">复制链接</button>'; }
-  else { foot='<span class="appnote">在对应 App 内领取，无需打开网页</span>'; }
-  return '<article class="card"><div class="head"><span class="avatar" aria-hidden="true">'+it.n.charAt(0)+'</span><h3>'+it.n+'</h3></div><div class="badges">'+badge(it.r,it.f)+'</div><p class="get">'+it.get+'</p><p class="how">'+it.how+'</p><div class="foot">'+foot+'</div></article>';
-}
-function render(){
-  var filtering=state.group!=='all'||state.cat!=='all'||state.q!==''||state.region!=='all';
-  var html='',totalShown=0;
-  if(filtering){
-    var list=ITEMS.filter(matches);
-    totalShown=list.length;
-    if(list.length) html='<div class="grid">'+list.map(cardHTML).join('')+'</div>';
-  } else {
-    GROUPS.forEach(function(g){
-      var cats=CATS.filter(function(c){return c.g===g.k;});
-      var ghtml='';
-      cats.forEach(function(cat){
-        var list=ITEMS.filter(function(it){return it.c===cat.k;});
-        if(!list.length) return;
-        totalShown+=list.length;
-        ghtml+='<section class="cat" id="cat-'+cat.k+'"><div class="sec-head"><h3>'+cat.t+'</h3><span class="cnt">'+list.length+' 条</span><p class="desc">'+cat.d+'</p></div><div class="grid">'+list.map(cardHTML).join('')+'</div></section>';
+        cat.subs.forEach(function (sub) {
+          if (!(cat.subs.length === 1 && sub.name === "站点")) {
+            sec.appendChild(el("div", "sub-head", sub.name));
+          }
+          var grid = el("div", "grid");
+          sub.sites.forEach(function (s) { grid.appendChild(renderCard(s)); });
+          sec.appendChild(grid);
+        });
+
+        (cat.footnotes || []).forEach(function (fn) {
+          var box = el("div", "notebox");
+          box.appendChild(el("h4", null, fn.title));
+          var ul = el("ul");
+          fn.items.forEach(function (it) {
+            var li = el("li");
+            li.innerHTML = it;
+            ul.appendChild(li);
+          });
+          box.appendChild(ul);
+          sec.appendChild(box);
+        });
+
+        main.appendChild(sec);
       });
-      if(ghtml) html+='<section class="grp"><div class="grp-head'+(g.k==='wool'?' wool':'')+'"><h2>'+g.t+'</h2><p>'+g.d+'</p></div>'+ghtml+'</section>';
-    });
-  }
-  sectionsEl.innerHTML=html;
-  emptyEl.style.display=totalShown?'none':'block';
-  resultLine.innerHTML='显示 <b>'+totalShown+'</b> / '+ITEMS.length+' 条'+(state.q?' · 关键词「'+state.q+'」':'')+(state.region==='cn'?' · 只看国内':state.region==='gl'?' · 只看国外':'')+(state.group!=='all'?' · '+(groupOf(state.group)||{}).t:'')+(state.cat!=='all'?' · '+(catOf(state.cat)||{}).t:'');
-  var chips='';
-  if(state.group!=='all') chips+='<button class="chip" type="button" data-clear="group">'+(groupOf(state.group)||{}).t+' ×</button>';
-  if(state.cat!=='all') chips+='<button class="chip" type="button" data-clear="cat">'+(catOf(state.cat)||{}).t+' ×</button>';
-  if(state.q) chips+='<button class="chip" type="button" data-clear="q">「'+state.q+'」 ×</button>';
-  if(filtering) chips+='<button class="chip clear" type="button" data-clear="all">清除全部</button>';
-  document.getElementById('activeChips').innerHTML=chips;
-  var cs=document.querySelectorAll('#activeChips .chip');
-  for(var i=0;i<cs.length;i++) cs[i].addEventListener('click',function(){var k=this.getAttribute('data-clear'); if(k==='group'){state.group='all';state.cat='all';} if(k==='cat') state.cat='all'; if(k==='q'){state.q='';document.getElementById('q').value='';document.getElementById('clearBtn').style.display='none';} if(k==='all') resetAll(); renderNav(); renderSub(); render();});
-  var cps=document.querySelectorAll('.copybtn');
-  for(var j=0;j<cps.length;j++) cps[j].addEventListener('click',function(){var u=this.getAttribute('data-url'); var b=this; if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){b.textContent='已复制'; setTimeout(function(){b.textContent='复制链接';},1200);});} else {b.textContent=u;}});
-  mainEl.classList.toggle('list', state.view==='list');
-}
-function renderNav(){
-  var html='<button class="navitem" type="button" data-group="all" aria-pressed="'+(state.group==='all')+'"><span class="n">全部</span><span class="c">'+ITEMS.filter(function(it){return state.region==='all'||it.r===state.region;}).length+'</span></button>';
-  GROUPS.forEach(function(g){
-    var n=ITEMS.filter(function(it){var c=catOf(it.c); return c&&c.g===g.k&&(state.region==='all'||it.r===state.region);}).length;
-    html+='<button class="navitem" type="button" data-group="'+g.k+'" aria-pressed="'+(state.group===g.k)+'"><span class="n">'+g.t+'</span><span class="c">'+n+'</span></button>';
-  });
-  navEl.innerHTML=html;
-  var btns=navEl.querySelectorAll('.navitem');
-  for(var i=0;i<btns.length;i++) btns[i].addEventListener('click',function(){state.group=this.getAttribute('data-group'); state.cat='all'; renderNav(); renderSub(); render(); window.scrollTo({top:0,behavior:'smooth'});});
-}
-function renderSub(){
-  var el=document.getElementById('subCats');
-  if(state.group==='all'){el.innerHTML=''; return;}
-  var cats=CATS.filter(function(c){return c.g===state.group;});
-  var html='<button type="button" data-cat="all" aria-pressed="'+(state.cat==='all')+'">全部小类</button>';
-  cats.forEach(function(c){var n=ITEMS.filter(function(it){return it.c===c.k;}).length; html+='<button type="button" data-cat="'+c.k+'" aria-pressed="'+(state.cat===c.k)+'">'+c.t+' ('+n+')</button>';});
-  el.innerHTML=html;
-  var bs=el.querySelectorAll('button');
-  for(var i=0;i<bs.length;i++) bs[i].addEventListener('click',function(){state.cat=this.getAttribute('data-cat'); renderSub(); render();});
-}
-function setRegion(r){state.region=r; state.group='all'; state.cat='all'; document.getElementById('tabAll').setAttribute('aria-pressed',r==='all'); document.getElementById('tabCn').setAttribute('aria-pressed',r==='cn'); document.getElementById('tabGl').setAttribute('aria-pressed',r==='gl'); renderNav(); renderSub(); render();}
-document.getElementById('tabAll').addEventListener('click',function(){setRegion('all');});
-document.getElementById('tabCn').addEventListener('click',function(){setRegion('cn');});
-document.getElementById('tabGl').addEventListener('click',function(){setRegion('gl');});
-function setView(v){state.view=v; document.getElementById('viewGrid').setAttribute('aria-pressed',v==='grid'); document.getElementById('viewList').setAttribute('aria-pressed',v==='list'); render();}
-document.getElementById('viewGrid').addEventListener('click',function(){setView('grid');});
-document.getElementById('viewList').addEventListener('click',function(){setView('list');});
-var qInput=document.getElementById('q');
-var clearBtn=document.getElementById('clearBtn');
-qInput.addEventListener('input',function(){state.q=this.value.trim(); clearBtn.style.display=state.q?'block':'none'; render();});
-function resetAll(){qInput.value=''; state.q=''; clearBtn.style.display='none'; setRegion('all');}
-clearBtn.addEventListener('click',function(){qInput.value=''; state.q=''; clearBtn.style.display='none'; render(); qInput.focus();});
-document.getElementById('resetBtn').addEventListener('click',resetAll);
-document.addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==qInput){e.preventDefault(); qInput.focus();}});
-var dailyEl=document.getElementById('dailyTrack');
-dailyEl.innerHTML=DAILY.map(function(d){return '<button class="dchip" type="button" data-q="'+d.q+'"><b>'+d.t+'</b><span>'+d.s+'</span></button>';}).join('');
-var dchips=dailyEl.querySelectorAll('.dchip');
-for(var j=0;j<dchips.length;j++) dchips[j].addEventListener('click',function(){qInput.value=this.getAttribute('data-q'); state.q=qInput.value.trim(); clearBtn.style.display='block'; render(); document.getElementById('sections').scrollIntoView({behavior:'smooth',block:'start'});});
-var toTop=document.getElementById('toTop');
-window.addEventListener('scroll',function(){toTop.classList.toggle('show',window.scrollY>700);},{passive:true});
-toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
-renderNav(); renderSub(); render();
-</script>
-</body>
+
+      // chips
+      var chipDefs = [{ id: "all", name: "全部" }].concat(CATS.map(function (c) { return { id: c.id, name: c.name }; }));
+      chipDefs.forEach(function (d) {
+        var btn = el("button", "chip", d.name);
+        btn.type = "button";
+        btn.setAttribute("aria-pressed", d.id === "all" ? "true" : "false");
+        btn.setAttribute("data-chip", d.id);
+        btn.addEventListener("click", function () {
+          activeCat = d.id;
+          chipsEl.querySelectorAll(".chip").forEach(function (c) {
+            c.setAttribute("aria-pressed", c.getAttribute("data-chip") === activeCat ? "true" : "false");
+          });
+          applyFilter();
+        });
+        chipsEl.appendChild(btn);
+      });
+
+      var total = 0;
+      CATS.forEach(function (c) { c.subs.forEach(function (s) { total += s.sites.length; }); });
+
+      function applyFilter() {
+        var q = document.getElementById("q").value.trim().toLowerCase();
+        var visible = 0;
+        document.querySelectorAll("section.cat").forEach(function (sec) {
+          var catMatch = activeCat === "all" || sec.getAttribute("data-cat") === activeCat;
+          var secVisible = 0;
+          sec.querySelectorAll(".card").forEach(function (card) {
+            var ok = catMatch && (!q || card.getAttribute("data-search").indexOf(q) >= 0);
+            card.classList.toggle("hidden", !ok);
+            if (ok) { secVisible++; visible++; }
+          });
+          sec.querySelectorAll(".grid").forEach(function (g) {
+            var any = false;
+            g.querySelectorAll(".card").forEach(function (c) { if (!c.classList.contains("hidden")) any = true; });
+            g.classList.toggle("hidden", !any);
+          });
+          sec.querySelectorAll(".sub-head").forEach(function (h) {
+            var g = h.nextElementSibling;
+            h.classList.toggle("hidden", !g || g.classList.contains("hidden"));
+          });
+          sec.querySelectorAll(".notebox").forEach(function (n) {
+            n.classList.toggle("hidden", !(catMatch && !q));
+          });
+          sec.classList.toggle("hidden", secVisible === 0);
+        });
+        emptyEl.style.display = visible === 0 ? "block" : "none";
+        countEl.textContent = "共收录 " + total + " 个站点" + (visible !== total ? " · 当前显示 " + visible + " 个" : "");
+      }
+
+      document.getElementById("q").addEventListener("input", applyFilter);
+      applyFilter();
+    </script>
+  </body>
 </html>
