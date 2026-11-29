@@ -6,447 +6,502 @@
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
     <title>TAK</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet" />
     <style>
       :root {
-        --bg: #f4f6fa;
-        --surface: #ffffff;
-        --surface-2: #eef2f8;
-        --ink: #101c2e;
-        --ink-2: #42536c;
-        --muted: #71809a;
-        --line: #dde4ee;
-        --accent: #1c64d8;
-        --accent-ink: #ffffff;
-        --ok: #0d7a4a;
-        --ok-bg: #e3f4ec;
-        --warn: #9a6206;
-        --warn-bg: #fdf0da;
-        --bad: #a83232;
-        --bad-bg: #fbe9e9;
-        --user: #5b54a6;
-        --user-bg: #ebeaf7;
-        --radius: 14px;
+        --bg: #eef1f6;
+        --bg-deep: #dfe6f2;
+        --surface: rgba(255,255,255,0.82);
+        --surface-solid: #ffffff;
+        --block: #edf0f4;
+        --ink: #0b1220;
+        --ink-2: #3f4f68;
+        --muted: #6b7a90;
+        --line: rgba(15,35,75,0.10);
+        --line-strong: rgba(15,35,75,0.16);
+        --acc-blue: #2563eb;
+        --acc-cyan: #0891b2;
+        --acc-violet: #7c3aed;
+        --acc-mint: #059669;
+        --tint-blue: #dbeafe;
+        --tint-violet: #ede9fe;
+        --tint-mint: #d1fae5;
+        --ghost: rgba(11,18,32,0.10);
+        --shadow: 0 8px 30px rgba(2,12,36,0.08), 0 1px 0 rgba(255,255,255,0.9) inset;
+        --shadow-hover: 0 20px 50px rgba(37,99,235,0.18), 0 0 0 1px rgba(37,99,235,0.12);
+        --grid-line: rgba(37,99,235,0.07);
+        --grid-line-2: rgba(8,145,178,0.05);
+        --glow-blue: rgba(59,130,246,0.22);
+        --glow-cyan: rgba(34,211,238,0.18);
+        --glow-violet: rgba(167,139,250,0.16);
+        --rail-bg: #060a14;
+        --rail-ink: #eef2ff;
+        --rail-sub: #8a9bb8;
+        --rail-line: rgba(148,180,255,0.14);
+        --rail-field: rgba(148,180,255,0.07);
+        --serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+        --sans: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+        --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: #0c1320;
-          --surface: #141f31;
-          --surface-2: #1a2740;
-          --ink: #e9eff8;
-          --ink-2: #b3c0d4;
-          --muted: #8494ad;
-          --line: #263550;
-          --accent: #4d8df0;
-          --accent-ink: #0b1526;
-          --ok: #4cc38a;
-          --ok-bg: #123528;
-          --warn: #e0a63f;
-          --warn-bg: #3a2c10;
-          --bad: #ef7d7d;
-          --bad-bg: #3d1d1d;
-          --user: #a79fe8;
-          --user-bg: #272355;
+          --bg: #05070f;
+          --bg-deep: #03040a;
+          --surface: rgba(13,20,36,0.72);
+          --surface-solid: #0d1424;
+          --ink: #e6edf7;
+          --ink-2: #a7b4c9;
+          --muted: #6e7f9a;
+          --line: rgba(148,180,255,0.12);
+          --line-strong: rgba(148,180,255,0.20);
+          --acc-blue: #60a5fa;
+          --acc-cyan: #22d3ee;
+          --acc-violet: #a78bfa;
+          --acc-mint: #34d399;
+          --tint-blue: rgba(37,99,235,0.18);
+          --tint-violet: rgba(124,58,237,0.18);
+          --tint-mint: rgba(5,150,105,0.18);
+          --ghost: rgba(230,237,247,0.07);
+          --shadow: 0 8px 32px rgba(0,0,0,0.45), 0 1px 0 rgba(255,255,255,0.04) inset;
+          --shadow-hover: 0 20px 50px rgba(0,0,0,0.55), 0 0 0 1px rgba(96,165,250,0.25), 0 0 32px rgba(59,130,246,0.18);
+          --grid-line: rgba(96,165,250,0.08);
+          --grid-line-2: rgba(34,211,238,0.05);
+          --glow-blue: rgba(59,130,246,0.28);
+          --glow-cyan: rgba(34,211,238,0.20);
+          --glow-violet: rgba(167,139,250,0.20);
         }
       }
       * { box-sizing: border-box; }
       html { scroll-behavior: smooth; }
       body {
         margin: 0;
-        background: var(--bg);
+        background:
+          radial-gradient(900px 520px at 88% -8%, var(--glow-violet), transparent 62%),
+          radial-gradient(820px 560px at 18% -12%, var(--glow-blue), transparent 60%),
+          radial-gradient(700px 500px at 62% 108%, var(--glow-cyan), transparent 62%),
+          linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+        background-attachment: fixed;
         color: var(--ink);
-        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+        font-family: var(--sans);
         line-height: 1.6;
         -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+        position: relative;
       }
-      a { color: var(--accent); }
-      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px 64px; }
+      /* 科技网格 + 点阵 + 扫描光 — 全站背景层 */
+      body::before {
+        content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+        background-image:
+          linear-gradient(var(--grid-line) 1px, transparent 1px),
+          linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+          radial-gradient(circle at 1px 1px, var(--grid-line-2) 1.2px, transparent 0);
+        background-size: 44px 44px, 44px 44px, 22px 22px;
+        mask-image: radial-gradient(ellipse 110% 78% at 50% 0%, black 28%, transparent 88%);
+        -webkit-mask-image: radial-gradient(ellipse 110% 78% at 50% 0%, black 28%, transparent 88%);
+      }
+      body::after {
+        content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+        background:
+          linear-gradient(105deg, transparent 42%, rgba(255,255,255,0.055) 50%, transparent 58%);
+        background-size: 220% 100%;
+        animation: sheen 9s ease-in-out infinite;
+      }
+      @keyframes sheen { 0%,100% { background-position: 120% 0; } 50% { background-position: -20% 0; } }
+      @keyframes floatGlow { 0%,100% { transform: translate3d(0,0,0) scale(1); opacity: .9; } 50% { transform: translate3d(18px,-14px,0) scale(1.06); opacity: 1; } }
+      @keyframes pulseDot { 0%,100% { box-shadow: 0 0 0 0 rgba(34,211,238,0.55); } 70% { box-shadow: 0 0 0 7px rgba(34,211,238,0); } }
+      button { font: inherit; }
+      .hidden { display: none !important; }
 
-      header.hero { padding: 34px 0 6px; }
-      header.hero h1 {
-        margin: 0 0 8px;
-        font-size: clamp(30px, 6vw, 44px);
-        line-height: 1.15;
-        letter-spacing: -0.01em;
-        font-weight: 800;
-      }
-      header.hero p.lede { margin: 0; color: var(--ink-2); font-size: 16px; max-width: 46em; }
-      .rule-strip {
-        display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px;
-      }
-      .rule-strip span {
-        background: var(--surface); border: 1px solid var(--line);
-        border-radius: 999px; padding: 6px 12px; font-size: 13px; color: var(--ink-2);
-      }
-      .rule-strip b { color: var(--ink); font-weight: 600; }
+      /* ---------- 骨架：左侧深色栏 + 右侧主栏 ---------- */
+      .shell { display: grid; grid-template-columns: 296px minmax(0, 1fr); min-height: 100vh; position: relative; z-index: 1; }
 
-      .toolbar {
-        position: sticky; top: 0; z-index: 20;
-        background: var(--bg);
-        padding: 14px 0 10px;
+      .rail {
+        background:
+          radial-gradient(420px 300px at 20% -10%, rgba(59,130,246,0.32), transparent 65%),
+          radial-gradient(380px 280px at 110% 38%, rgba(34,211,238,0.14), transparent 60%),
+          linear-gradient(180deg, #0a1122 0%, #060a14 52%, #04060d 100%);
+        color: var(--rail-ink);
+        padding: 34px 24px 26px;
+        display: flex; flex-direction: column; gap: 26px;
+        position: sticky; top: 0; height: 100vh; overflow-y: auto;
+        border-right: 1px solid rgba(96,165,250,0.16);
+        box-shadow: 18px 0 50px rgba(2,6,20,0.22);
       }
+      .rail::before {
+        content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .55;
+        background-image: linear-gradient(rgba(96,165,250,0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(96,165,250,0.055) 1px, transparent 1px);
+        background-size: 28px 28px;
+        mask-image: linear-gradient(180deg, black, transparent 72%);
+        -webkit-mask-image: linear-gradient(180deg, black, transparent 72%);
+      }
+      .rail > * { position: relative; z-index: 1; }
+      .brand { font-family: var(--serif); font-weight: 900; font-size: 52px; line-height: 1; letter-spacing: -0.02em; text-shadow: 0 0 28px rgba(96,165,250,0.35); }
+      .brand .dot { color: #22d3ee; text-shadow: 0 0 18px rgba(34,211,238,0.9); }
+      .brand-sub { display:flex; align-items:center; gap:8px; margin-top:-14px; font-family: var(--mono); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: #7dd3fc; }
+      .brand-sub::before { content:""; width:7px; height:7px; border-radius:50%; background:#22d3ee; animation: pulseDot 2.2s ease-out infinite; flex:none; }
       .searchbox {
-        display: flex; align-items: center; gap: 10px;
-        background: var(--surface); border: 1px solid var(--line);
-        border-radius: 12px; padding: 0 14px;
+        display: flex; align-items: center; gap: 9px;
+        background: rgba(255,255,255,0.045); border: 1px solid var(--rail-line);
+        border-radius: 999px; padding: 0 16px;
+        backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+        box-shadow: 0 1px 0 rgba(255,255,255,0.06) inset, 0 10px 30px rgba(0,0,0,0.22);
+        transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
       }
-      .searchbox svg { flex: none; color: var(--muted); }
+      .searchbox:focus-within { border-color: rgba(34,211,238,0.65); background: rgba(255,255,255,0.08); box-shadow: 0 0 0 3px rgba(34,211,238,0.18), 0 0 24px rgba(34,211,238,0.12); }
+      .searchbox svg { flex: none; color: var(--rail-sub); }
       .searchbox input {
         flex: 1; min-width: 0; border: 0; outline: 0; background: transparent;
-        color: var(--ink); font-size: 16px; min-height: 46px;
+        color: var(--rail-ink); font-size: 15px; min-height: 46px;
       }
-      .searchbox input::placeholder { color: var(--muted); }
-      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-      .chip {
-        appearance: none; border: 1px solid var(--line); background: var(--surface);
-        color: var(--ink-2); border-radius: 999px; padding: 8px 16px;
-        font-size: 14px; cursor: pointer; min-height: 38px;
-      }
-      .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
-      .count { color: var(--muted); font-size: 13px; margin-top: 8px; }
+      .searchbox input::placeholder { color: var(--rail-sub); }
 
-      section.cat { margin-top: 30px; }
-      .cat-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-      .cat-head h2 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.01em; }
-      .cat-head .cat-note { color: var(--muted); font-size: 14px; }
-      .sub-head {
-        margin: 22px 0 10px; font-size: 16px; font-weight: 700; color: var(--ink);
-        display: flex; align-items: center; gap: 8px;
+      .catnav { display: flex; flex-direction: column; gap: 7px; }
+      .nav-item {
+        appearance: none; border: 1px solid transparent; cursor: pointer; text-align: left;
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        background: transparent; color: var(--rail-sub);
+        border-radius: 12px;
+        padding: 12px 14px; font-size: 15.5px; font-weight: 500;
+        transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.22s ease, box-shadow .22s ease;
       }
+      .nav-item:hover { color: var(--rail-ink); background: rgba(255,255,255,0.055); transform: translateX(3px); border-color: rgba(255,255,255,0.06); }
+      .nav-item .nav-count { font-family: var(--mono); font-size: 11.5px; font-variant-numeric: tabular-nums; background: rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.08); padding: 2px 7px; border-radius: 999px; }
+      .nav-item.on { background: linear-gradient(90deg, rgba(59,130,246,0.22), rgba(34,211,238,0.10)); color: #fff; font-weight: 700; border-color: rgba(96,165,250,0.28); box-shadow: 0 8px 24px rgba(37,99,235,0.22); }
+      .nav-item.on[data-nav="voice"] { background: linear-gradient(90deg, rgba(124,58,237,0.24), rgba(167,139,250,0.10)); border-color: rgba(167,139,250,0.30); box-shadow: 0 8px 24px rgba(124,58,237,0.22); }
+      .nav-item.on[data-nav="resources"] { background: linear-gradient(90deg, rgba(5,150,105,0.24), rgba(52,211,153,0.10)); border-color: rgba(52,211,153,0.28); box-shadow: 0 8px 24px rgba(5,150,105,0.20); }
+      .rail-foot { margin-top: auto; color: var(--rail-sub); font-size: 12px; font-family: var(--mono); letter-spacing: .04em; font-variant-numeric: tabular-nums; border-top: 1px solid var(--rail-line); padding-top: 16px; }
+
+      .main-col { padding: 10px 44px 72px; max-width: 1060px; width: 100%; position: relative; }
+      .main-col::before { content:""; position:absolute; width:520px; height:520px; border-radius:50%; right:-180px; top:-160px; background: radial-gradient(circle, var(--glow-blue), transparent 68%); filter: blur(10px); pointer-events:none; animation: floatGlow 11s ease-in-out infinite; }
+
+      /* ---------- 主栏头：衬线三段标题 ---------- */
+      .intro { padding: 42px 0 6px; position: relative; }
+      .intro::after { content:""; display:block; height:1px; margin-top:22px; background: linear-gradient(90deg, var(--acc-blue), var(--acc-cyan), transparent 72%); opacity:.55; }
+      .intro h1 {
+        margin: 0; font-family: var(--serif); font-weight: 900;
+        font-size: clamp(34px, 4.8vw, 54px); line-height: 1.25; letter-spacing: -0.01em;
+        animation: rise 0.7s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+        text-wrap: balance;
+      }
+      .intro h1 .sep { color: var(--muted); font-weight: 700; margin: 0 0.12em; }
+      .w {
+        appearance: none; border: 0; background: none; cursor: pointer; padding: 0;
+        font: inherit; color: inherit; position: relative; white-space: nowrap;
+      }
+      .w::after {
+        content: ""; position: absolute; left: 0; right: 100%; bottom: 2px; height: 3px;
+        background: currentColor; transition: right 0.3s cubic-bezier(0.22, 0.8, 0.3, 1);
+      }
+      .w:hover::after { right: 0; }
+      .w-b { color: var(--acc-blue); }
+      .w-v { color: var(--acc-violet); }
+      .w-m { color: var(--acc-mint); }
+      .count { color: var(--muted); font-size: 13px; margin-top: 14px; font-variant-numeric: tabular-nums; min-height: 1.6em; }
+
+      /* ---------- 分类区 ---------- */
+      section.cat { margin-top: 54px; --acc: var(--acc-blue); --tint: var(--tint-blue); }
+      section.cat.acc-v { --acc: var(--acc-violet); --tint: var(--tint-violet); }
+      section.cat.acc-m { --acc: var(--acc-mint); --tint: var(--tint-mint); }
+      .cat-head { display: flex; align-items: center; gap: 18px; }
+      .ghost {
+        font-family: var(--mono); font-weight: 800; font-size: 15px; line-height: 1;
+        color: var(--acc); background: var(--tint); border: 1px solid var(--line);
+        padding: 8px 10px; border-radius: 999px; letter-spacing: .12em; flex: none; user-select: none;
+        box-shadow: 0 0 0 4px color-mix(in srgb, var(--tint) 55%, transparent);
+      }
+      .cat-head h2 {
+        margin: 0; font-family: var(--serif); font-weight: 900;
+        font-size: clamp(28px, 4vw, 38px); line-height: 1.2; transition: color 0.35s ease;
+      }
+      section.cat.flash .cat-head h2 { color: var(--acc); }
+      .cat-head .cat-count { margin-left: auto; color: var(--muted); font-size: 13.5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+      .sub-head {
+        margin: 30px 0 14px; font-size: 15px; font-weight: 700;
+        display: flex; align-items: center; gap: 10px;
+      }
+      .sub-head .sub-count { color: var(--muted); font-weight: 500; font-size: 13px; }
       .sub-head::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 
-      .grid {
-        display: grid; gap: 14px;
-        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      /* ---------- 入场动效 ---------- */
+      @keyframes rise {
+        from { opacity: 0; transform: translateY(18px) scale(0.99); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
       }
-      @media (max-width: 420px) { .grid { grid-template-columns: 1fr; } }
+      .site { opacity: 0; }
+      .site.pop { animation: rise 0.55s cubic-bezier(0.22, 0.8, 0.3, 1) both; }
 
-      .card {
-        background: var(--surface); border: 1px solid var(--line);
-        border-radius: var(--radius); padding: 18px;
-        display: flex; flex-direction: column; gap: 10px;
+      /* ---------- 横卡（账号购买） — 玻璃科技卡 ---------- */
+      .stack { display: flex; flex-direction: column; gap: 14px; }
+      .row-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+        padding: 20px 22px; display: grid; grid-template-columns: 58px minmax(0, 1fr) auto;
+        gap: 18px; align-items: start; position: relative; overflow: hidden;
+        backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4);
+        box-shadow: var(--shadow);
+        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
       }
-      .card-top { display: flex; align-items: flex-start; gap: 10px; }
-      .card h3 { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.35; }
-      .badge {
-        flex: none; font-size: 12px; font-weight: 600; line-height: 1;
-        padding: 5px 8px; border-radius: 6px; margin-left: auto; white-space: nowrap;
+      .row-card::before { content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background: linear-gradient(180deg, var(--acc), transparent); opacity:0; transition: opacity .25s ease; }
+      .row-card::after { content:""; position:absolute; inset:0; background: radial-gradient(420px 180px at 12% 0%, color-mix(in srgb, var(--acc) 10%, transparent), transparent 65%); opacity:0; transition: opacity .3s ease; pointer-events:none; }
+      .row-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); border-color: color-mix(in srgb, var(--acc) 38%, var(--line)); }
+      .row-card:hover::before, .row-card:hover::after { opacity:1; }
+      .row-card:active { transform: translateY(-1px) scale(0.997); }
+      .row-card > * { position: relative; z-index: 1; }
+      .avatar {
+        width: 58px; height: 58px; border-radius: 16px; flex: none;
+        display: flex; align-items: center; justify-content: center;
+        font-family: var(--serif); font-size: 25px; font-weight: 900;
+        background: linear-gradient(135deg, var(--tint), var(--surface-solid)); color: var(--acc);
+        border: 1px solid var(--line); box-shadow: 0 8px 20px color-mix(in srgb, var(--acc) 14%, transparent);
+        transition: transform 0.25s ease;
       }
-      .badge.ok { background: var(--ok-bg); color: var(--ok); }
-      .badge.warn { background: var(--warn-bg); color: var(--warn); }
-      .badge.user { background: var(--user-bg); color: var(--user); }
-      .domain { font-size: 13px; color: var(--muted); word-break: break-all; margin-top: -6px; }
-      .desc { margin: 0; color: var(--ink-2); font-size: 14.5px; }
-      .price {
-        background: var(--surface-2); border-radius: 10px; padding: 9px 12px;
-        font-size: 13.5px; color: var(--ink-2);
+      .row-card:hover .avatar, .feature:hover .avatar, .mini:hover .avatar { transform: rotate(-5deg) scale(1.06); }
+      .site-main { min-width: 0; }
+      .site-main h3 { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; }
+      .domain { font-family: var(--mono); font-size: 12px; letter-spacing: .01em; color: var(--muted); word-break: break-all; margin-top: 2px; }
+      .desc { margin: 7px 0 0; color: var(--ink-2); font-size: 14.5px; }
+      .site-side { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; max-width: 250px; }
+      .price { font-size: 13.5px; color: var(--ink-2); text-align: right; }
+      .price b { color: var(--muted); font-weight: 500; margin-right: 6px; }
+      .go {
+        display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+        background: #0b1220; color: #fff; text-decoration: none; font-weight: 700;
+        border: 1px solid rgba(255,255,255,0.10);
+        border-radius: 999px; padding: 10px 20px; font-size: 14.5px; min-height: 44px;
+        box-shadow: 0 10px 24px rgba(2,12,36,0.22), 0 0 0 1px rgba(255,255,255,0.04) inset;
+        transition: background 0.2s ease, transform 0.2s ease, box-shadow .2s ease;
       }
-      .price b { color: var(--ink); font-weight: 600; }
-      .pays { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-      .pays .lbl { font-size: 13px; color: var(--muted); }
-      .pay {
-        font-size: 12.5px; font-weight: 600; padding: 4px 9px; border-radius: 999px;
-        background: var(--ok-bg); color: var(--ok);
+      @media (prefers-color-scheme: dark) { .go { background: #e6edf7; color: #05070f; } }
+      .go .arr { display: inline-block; transition: transform 0.2s ease; }
+      .go:hover { background: var(--acc); color:#fff; box-shadow: 0 12px 28px color-mix(in srgb, var(--acc) 38%, transparent); }
+      .go:hover .arr { transform: translateX(4px); }
+      .go:active { transform: scale(0.96); }
+
+      /* ---------- 特色面板（声音克隆） ---------- */
+      .feature {
+        background:
+          radial-gradient(520px 260px at 8% 0%, rgba(255,255,255,0.55), transparent 55%),
+          linear-gradient(135deg, var(--tint-violet), var(--surface));
+        border: 1px solid var(--line); border-radius: 24px;
+        padding: 28px; display: grid; grid-template-columns: 78px minmax(0, 1fr) auto;
+        gap: 22px; align-items: center; position: relative; overflow: hidden;
+        backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+        box-shadow: var(--shadow);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
       }
-      .pay.dim { background: var(--surface-2); color: var(--muted); font-weight: 500; }
-      .caveat {
-        font-size: 13.5px; color: var(--warn);
-        background: var(--warn-bg); border-radius: 10px; padding: 9px 12px;
+      .feature::after { content:""; position:absolute; inset:0; background-image: radial-gradient(circle at 1px 1px, rgba(124,58,237,0.14) 1px, transparent 0); background-size: 18px 18px; mask-image: linear-gradient(90deg, black, transparent 58%); -webkit-mask-image: linear-gradient(90deg, black, transparent 58%); pointer-events:none; }
+      .feature > * { position: relative; z-index: 1; }
+      .feature:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+      .feature .avatar { width: 78px; height: 78px; border-radius: 18px; font-size: 34px; background: var(--surface); }
+      .feature h3 { font-family: var(--serif); font-size: 26px; }
+      .feature .go { padding: 13px 26px; font-size: 15.5px; }
+
+      /* ---------- 双列紧凑目录（资源） ---------- */
+      .grid-mini { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .mini {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+        padding: 16px 18px; display: flex; gap: 14px; align-items: flex-start; position: relative; overflow: hidden;
+        backdrop-filter: blur(12px) saturate(1.35); -webkit-backdrop-filter: blur(12px) saturate(1.35);
+        box-shadow: var(--shadow);
+        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
       }
-      .card .go {
-        margin-top: auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-        background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 600;
-        border-radius: 10px; padding: 11px 16px; font-size: 15px; min-height: 44px;
+      .mini::after { content:""; position:absolute; inset:0; background: radial-gradient(300px 140px at 0% 0%, color-mix(in srgb, var(--acc) 9%, transparent), transparent 60%); opacity:0; transition: opacity .25s ease; pointer-events:none; }
+      .mini:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); border-color: color-mix(in srgb, var(--acc) 36%, var(--line)); }
+      .mini:hover::after { opacity:1; }
+      .mini > * { position: relative; z-index: 1; }
+      .mini .avatar { width: 42px; height: 42px; border-radius: 11px; font-size: 19px; }
+      .mini .site-main h3 { font-size: 16px; }
+      .mini .desc { font-size: 13.5px; margin-top: 5px; }
+      .mini-price { margin-top: 7px; font-size: 12.5px; color: var(--acc); font-weight: 700; }
+      .mini-go {
+        flex: none; margin-left: auto; width: 38px; height: 38px; border-radius: 50%;
+        border: 1px solid var(--line); color: var(--ink); text-decoration: none;
+        display: flex; align-items: center; justify-content: center; font-size: 16px;
+        transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+      }
+      .mini-go:hover { background: var(--acc); border-color: var(--acc); color: #fff; transform: rotate(-38deg); }
+
+      .empty { display: none; text-align: center; color: var(--muted); padding: 56px 16px; font-size: 15px; }
+      footer {
+        margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line);
+        display: flex; justify-content: space-between; align-items: center;
+      }
+      footer .brand-sm { font-family: var(--serif); font-weight: 900; font-size: 19px; letter-spacing: 0.05em; }
+      footer .brand-sm .dot { color: var(--acc-blue); }
+
+      /* ---------- 窄屏：栏变顶栏，卡片堆叠 ---------- */
+      @media (max-width: 1020px) {
+        .shell { grid-template-columns: 1fr; }
+        .rail { position: static; height: auto; padding: 24px 20px 20px; gap: 18px; }
+        .brand { font-size: 38px; }
+        .catnav { flex-direction: row; flex-wrap: wrap; }
+        .nav-item { border-left: 0; border-bottom: 3px solid transparent; padding: 9px 14px; }
+        .nav-item:hover { transform: translateY(-2px); }
+        .nav-item.on { border-bottom-color: var(--acc-blue); }
+        .nav-item.on[data-nav="voice"] { border-bottom-color: var(--acc-violet); }
+        .nav-item.on[data-nav="resources"] { border-bottom-color: var(--acc-mint); }
+        .rail-foot { margin-top: 0; }
+        .main-col { padding: 4px 20px 64px; }
+        .intro { padding-top: 30px; }
+        .grid-mini { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 640px) {
+        .row-card { grid-template-columns: 48px minmax(0, 1fr); }
+        .row-card .avatar { width: 48px; height: 48px; font-size: 21px; }
+        .site-side { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; max-width: none; width: 100%; }
+        .price { text-align: left; }
+        .feature { grid-template-columns: 1fr; padding: 22px; gap: 14px; }
+        .feature .avatar { width: 60px; height: 60px; font-size: 27px; }
+        .feature .site-side { flex-direction: row; align-items: center; justify-content: space-between; max-width: none; width: 100%; }
       }
 
-      .notebox {
-        background: var(--surface); border: 1px solid var(--line);
-        border-radius: var(--radius); padding: 16px 18px; margin-top: 14px;
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        body::after, .main-col::before, .brand-sub::before { animation: none !important; }
+        .site { opacity: 1; }
+        .site.pop, .intro h1 { animation: none; }
+        .row-card, .mini, .feature, .go, .go .arr, .nav-item, .avatar, .mini-go, .w::after { transition: none; }
       }
-      .notebox h4 { margin: 0 0 8px; font-size: 15px; }
-      .notebox ul { margin: 0; padding-left: 20px; color: var(--ink-2); font-size: 14px; }
-      .notebox li { margin: 4px 0; }
-      .notebox li b { color: var(--ink); }
-
-      .empty {
-        display: none; text-align: center; color: var(--muted);
-        padding: 44px 16px; font-size: 15px;
-      }
-      footer { margin-top: 44px; color: var(--muted); font-size: 13px; }
-      .hidden { display: none !important; }
     </style>
   </head>
   <body>
-    <div class="wrap">
-      <header class="hero">
-        <h1>TAK</h1>
-        <p class="lede">TAK 的收藏站，分三类：<b>账号购买</b>（社交账号、AI 账号与 API 额度、手机号接码）、<b>声音克隆</b>（只留免费版）、<b>资源</b>（实用站点）。账号购买里标「已核实」的站点都过了两条硬标准——<b>现在能打开能用</b>、付费的<b>同时支持支付宝和微信支付</b>；你自己提供的链接会单独标明，不混进已核实里。</p>
-        <div class="rule-strip">
-          <span>核实日期 <b>2026-11-29</b></span>
-          <span>发卡类 <b>先小额测试</b>，别大额囤货</span>
-          <span>你提供的链接<b>按你确认能打开</b>直接收录</span>
-        </div>
-      </header>
-
-      <div class="toolbar">
+    <div class="shell">
+      <aside class="rail">
+        <div class="brand">TAK<span class="dot">.</span></div>
+        <div class="brand-sub">Index · Live</div>
         <div class="searchbox">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-          <input id="q" type="search" placeholder="搜站点、品类、关键词，如 Telegram、克隆、接码…" autocomplete="off" />
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+          <input id="q" type="search" placeholder="搜站点、品类、关键词…" autocomplete="off" />
         </div>
-        <div class="chips" id="chips" role="group" aria-label="分类筛选"></div>
-        <div class="count" id="count"></div>
+        <nav class="catnav" id="catnav" aria-label="分类"></nav>
+        <div class="rail-foot" id="rail-stat"></div>
+      </aside>
+
+      <div class="main-col">
+        <header class="intro">
+          <h1><button class="w w-b" type="button" data-jump="faka">账号购买</button><span class="sep">·</span><button class="w w-v" type="button" data-jump="voice">声音克隆</button><span class="sep">·</span><button class="w w-m" type="button" data-jump="resources">资源</button></h1>
+          <div class="count" id="count"></div>
+        </header>
+
+        <main id="main"></main>
+        <div class="empty" id="empty">没有匹配的站点，换个关键词试试。</div>
+
+        <footer>
+          <span class="brand-sm">TAK<span class="dot">.</span></span>
+        </footer>
       </div>
-
-      <main id="main"></main>
-      <div class="empty" id="empty">没有匹配的站点，换个关键词试试。</div>
-
-      <footer>价格为 2026-11-29 核实时页面所见，会随时变动，下单前以站内结算页为准。账号买卖多违反各平台服务条款，买来的号可能被封或被找回，只建议小额、非重要用途。</footer>
     </div>
 
     <script>
       var CATS = [
         {
-          id: "faka", name: "账号购买", note: "社交账号 / AI 账号与 API / 手机号接码；标「已核实」的都过了「能打开 + 双支付」筛选，例外单独标注",
+          id: "faka", name: "账号购买", acc: "",
           subs: [
             {
               name: "社交账号",
               sites: [
-                {
-                  name: "账号星球 AccountBoy", url: "https://xkz.acceboy.com", domain: "xkz.acceboy.com",
-                  badge: "ok", badgeText: "已核实 · 强证据",
+                { name: "账号星球 AccountBoy", url: "https://xkz.acceboy.com", domain: "xkz.acceboy.com",
                   desc: "海外社交号最全的一家：Telegram、TikTok、Facebook、X、Instagram、Google ID、Apple ID、Gmail，也有 ChatGPT、Gemini、Claude 等 AI 账号，另有第三方卖家市场。",
-                  price: "Telegram ¥9.9 · TikTok ¥15 起 · X ¥20 · ChatGPT Plus ¥140 · Claude Pro ¥150 · Netflix ¥28",
-                  pays: ["支付宝", "微信支付", "Binance", "PayPal", "Visa/Mastercard"],
-                  caveat: "可游客结账，站方称 3 天质保；需海外网络，部分国内直连打不开；微信支付据第三方结账记录有 +20% 手续费；第三方卖家质量参差。"
-                },
-                {
-                  name: "账号乐", url: "https://zhanghaole.com/", domain: "zhanghaole.com",
-                  badge: "ok", badgeText: "已核实 · 结账页验证",
+                  price: "Telegram ¥9.9 · TikTok ¥15 起 · X ¥20 · ChatGPT Plus ¥140 · Claude Pro ¥150 · Netflix ¥28" },
+                { name: "账号乐", url: "https://zhanghaole.com/", domain: "zhanghaole.com",
                   desc: "专卖海外号：Telegram、TikTok、Facebook、Google/Gmail、X、微软邮箱、Apple ID。下单免注册，卡密直接发到邮箱。",
-                  price: "美国 Telegram 三年号 ¥15 · X 账号 ¥8–20 · Facebook ¥9 · Apple ID ¥15.88 · Gmail 老号 ¥35",
-                  pays: ["支付宝", "微信支付"],
-                  caveat: "支付宝和微信是在实时结账弹窗里直接看到的；售后保障期只有 24 小时，要订单号。"
-                },
-                {
-                  name: "Rita 二号 · 小红书账号店铺", url: "https://ritann.ccwu.cc", domain: "ritann.ccwu.cc",
-                  badge: "user", badgeText: "你提供 · 已打开",
+                  price: "美国 Telegram 三年号 ¥15 · X 账号 ¥8–20 · Facebook ¥9 · Apple ID ¥15.88 · Gmail 老号 ¥35" },
+                { name: "Rita 二号 · 小红书账号店铺", url: "https://ritann.ccwu.cc", domain: "ritann.ccwu.cc",
                   desc: "专卖小红书账号的发卡店铺，客服走 Telegram（Ritann66），站内有补货通知频道。",
-                  price: "",
-                  pays: [],
-                  caveat: "支付方式未核实。站内公告写明：只包首登检测正常，平台风控、跳实名/人脸、异地等问题一律不售后；大额购买前先少量测试。"
-                },
-                {
-                  name: "发卡商品页 · yyjh188.top", url: "https://yyjh188.top/item/5682", domain: "yyjh188.top/item/5682",
-                  badge: "user", badgeText: "你提供 · 可打开",
-                  desc: "你提供的发卡商品链接，归在社交账号一类。",
-                  price: "",
-                  pays: [],
-                  caveat: "你确认能打开，已按链接收录；发卡类下单前先小额测试。"
-                },
-                {
-                  name: "发卡店铺 · f.sdyck.com", url: "https://f.sdyck.com/shop/ZRFZG6DX", domain: "f.sdyck.com/shop/ZRFZG6DX",
-                  badge: "user", badgeText: "你提供 · 可打开",
-                  desc: "你提供的发卡店铺链接，归在社交账号一类。",
-                  price: "",
-                  pays: [],
-                  caveat: "你确认能打开，已按链接收录；发卡类下单前先小额测试。"
-                }
+                  price: "" },
+                { name: "发卡商品页 · yyjh188.top", url: "https://yyjh188.top/item/5682", domain: "yyjh188.top/item/5682",
+                  desc: "发卡商品链接，归在社交账号一类。",
+                  price: "" },
+                { name: "发卡店铺 · f.sdyck.com", url: "https://f.sdyck.com/shop/ZRFZG6DX", domain: "f.sdyck.com/shop/ZRFZG6DX",
+                  desc: "发卡店铺链接，归在社交账号一类。",
+                  price: "" }
               ]
             },
             {
               name: "AI 账号 / API 额度",
               sites: [
-                {
-                  name: "小久卡网", url: "https://98-xj.com/", domain: "98-xj.com",
-                  badge: "ok", badgeText: "已核实 · 强证据",
+                { name: "小久卡网", url: "https://98-xj.com/", domain: "98-xj.com",
                   desc: "AI 订阅代充：充到你自己的账号，不给密码。ChatGPT Plus/Pro/Go/Codex、Claude、Grok 都有，30 天按比例质保。站方称 2026 年 6 月上线、已 19,000+ 付费订单。",
-                  price: "ChatGPT Plus ¥110/月 · Pro 200 ¥1020 · Claude Pro ¥148 · Max 20x ¥1580 · Grok Plus ¥51",
-                  pays: ["支付宝", "微信支付", "USDT"],
-                  caveat: "人民币支付走它在外部卡网的店铺（微信 wzyp.cn、支付宝 catfk.com），下单时看清跳转域名。"
-                },
-                {
-                  name: "GoPlus", url: "https://www.goplus.pro/", domain: "goplus.pro",
-                  badge: "ok", badgeText: "已核实 · 本站自述",
+                  price: "ChatGPT Plus ¥110/月 · Pro 200 ¥1020 · Claude Pro ¥148 · Max 20x ¥1580 · Grok Plus ¥51" },
+                { name: "GoPlus", url: "https://www.goplus.pro/", domain: "goplus.pro",
                   desc: "同类代充：ChatGPT Plus/Pro、Gemini Pro/Ultra、Claude Pro、Grok，充自己账号、无需提供密码，小店自助加人工交付。",
-                  price: "ChatGPT Plus ¥165 起 · Pro 100/200/500 为 ¥830 / ¥1500 / ¥4000 每月",
-                  pays: ["支付宝", "微信支付"],
-                  caveat: "双支付来自本站文章自述，未在实时结账页截图验证，证据比前几家稍弱。"
-                },
-                {
-                  name: "Cocodot", url: "https://cocodot.co/", domain: "cocodot.co",
-                  badge: "ok", badgeText: "已核实 · 强证据",
+                  price: "ChatGPT Plus ¥165 起 · Pro 100/200/500 为 ¥830 / ¥1500 / ¥4000 每月" },
+                { name: "Cocodot", url: "https://cocodot.co/", domain: "cocodot.co",
                   desc: "OpenAI 兼容 API 中转：换个 base_url 就能用 GPT-5.x 系列，按 token 计费。另有面向美国用户的虚拟卡业务。",
-                  price: "按 token 用量计费；虚拟卡开卡 $9.9 一次性、充值 3%、$1/月活跃费",
-                  pays: ["支付宝", "微信支付", "USDT / USDC"],
-                  caveat: "中转额度是 Cocodot 的，不会进你自己的官方 OpenAI 账户余额；调用前要先实名 L1；虚拟卡开通成功不保证。"
-                },
-                {
-                  name: "AIPayCards 爱付卡", url: "https://aipaycards.com/", domain: "aipaycards.com",
-                  badge: "ok", badgeText: "已核实 · 强证据",
+                  price: "按 token 用量计费；虚拟卡开卡 $9.9 一次性、充值 3%、$1/月活跃费" },
+                { name: "AIPayCards 爱付卡", url: "https://aipaycards.com/", domain: "aipaycards.com",
                   desc: "专为 AI 订阅开的虚拟卡：ChatGPT、Claude、OpenAI API、Cursor、Gemini、Grok 订阅付款用，支持大陆个人与企业，余额 1–7 天可提现。",
-                  price: "开卡费 0.2–1.2 USDT（按卡档）",
-                  pays: ["支付宝", "微信支付"],
-                  caveat: "充值不是即时到账：提交付款截图后人工审核，支付宝约 1 小时、微信 1 小时内到账。"
-                }
+                  price: "开卡费 0.2–1.2 USDT（按卡档）" }
               ]
             },
             {
               name: "手机号 / 接码",
               sites: [
-                {
-                  name: "大葡萄 Daputao", url: "https://daputao.me/", domain: "daputao.me",
-                  badge: "warn", badgeText: "弱证据",
+                { name: "大葡萄 Daputao", url: "https://daputao.me/", domain: "daputao.me",
                   desc: "全球短信接码：Telegram、Google、TikTok 等 100+ 项目，宣称真实 SIM、非 VoIP 号码，需注册登录，24/7 客服。",
-                  price: "第三方目录称 30 元起充（多国实卡）",
-                  pays: ["支付宝?", "微信支付?"],
-                  caveat: "支付宝/微信只在第三方目录文章里看到，本站抓到的页面没显示支付方式——这一类里唯一勉强沾边的，其余接码平台（5SIM、SMS-Man、HeroSMS 等）都只收 USDT/银行卡/加密货币。"
-                }
-              ]
-            }
-          ],
-          footnotes: [
-            {
-              title: "没通过筛选的（供参考，别当推荐）",
-              items: [
-                "<b>国内号（微信/抖音/小红书/快手/微博/B站）：没有一家通过。</b>品类最全的是买小号网 mxiaohao.com（微信 5 年号 ¥1640、抖音万粉 ¥980、小红书万粉老号 ¥850），能打开，但支付方式藏在登录后，无法核实，按标准排除。",
-                "<b>银河录像局 nf.video</b>：只有支付宝，没有微信，排除。",
-                "<b>账号巴士 zhanghaobus.com</b>：只收 USDT，排除。",
-                "<b>OpenRouter</b>：有支付宝、没有微信，排除。",
-                "<b>爱发卡、幻世发卡、发卡喵</b>：都是招商家开店的商户端平台，买家侧没显示双支付，排除。"
-              ]
-            },
-            {
-              title: "风险提示",
-              items: [
-                "账号买卖常违反平台服务条款，买来的号可能被封、被找回或被限制，质保期普遍很短（账号乐只有 24 小时）。别用在重要账号上。",
-                "发卡网是跑路高发品类：Linux.do 2026-11-02 有用户记录付款后查不到订单、客服失联。没有活跃社群的独立卡网按高风险对待，超低价多是收割套路——先小额测试。",
-                "支付宝/微信一般要绑银行卡才能充值；只有 USDT 的话，小久卡网、Cocodot、账号星球（Binance）也收 USDT/加密货币，可走这条路。",
-                "虚拟卡平台近两年倒了一批（WildCard、FomePay、Dupay、BinPay 均已关闭），开卡前先确认最新状态，别往里放大额余额。"
+                  price: "30 元起充（多国实卡）" }
               ]
             }
           ]
         },
         {
-          id: "voice", name: "声音克隆", note: "只留免费版：就是给你做的那个声音克隆用的 OmniVoice；只克隆自己或已获授权的声音",
+          id: "voice", name: "声音克隆", acc: "acc-v",
           subs: [
             {
               name: "声音克隆平台",
               sites: [
-                {
-                  name: "OmniVoice 声音克隆 · 免费版", url: "https://huggingface.co/spaces/k2-fsa/OmniVoice", domain: "huggingface.co/spaces/k2-fsa/OmniVoice",
-                  badge: "ok", badgeText: "免费 · 已打开",
+                { name: "OmniVoice 声音克隆 · 免费版", url: "https://huggingface.co/spaces/k2-fsa/OmniVoice", domain: "huggingface.co/spaces/k2-fsa/OmniVoice",
                   desc: "给你做的那个声音克隆空间用的就是它：k2-fsa 开源模型的官方在线版，3–10 秒参考音就能克隆音色，支持 600+ 语言，还能按描述设计音色（性别、年龄、方言等）。",
-                  price: "免费（公共 ZeroGPU 额度）",
-                  pays: ["免费"],
-                  caveat: "免费额度有限，用完要等或登录 HF 账号；公开 Space 别传私密语音。"
-                }
-              ]
-            }
-          ],
-          footnotes: [
-            {
-              title: "使用提醒",
-              items: [
-                "克隆声音只用<b>本人或已获明确授权</b>的声音；拿别人声音做诈骗、造谣、冒充属于违法，平台和法律都查。",
-                "克隆素材要用干净人声，带背景音会走调；参考音 3–10 秒就够。"
+                  price: "免费（公共 ZeroGPU 额度）" }
               ]
             }
           ]
         },
         {
-          id: "resources", name: "资源", note: "实用站点收藏，这一类会持续往里加",
+          id: "resources", name: "资源", acc: "acc-m",
           subs: [
             {
               name: "站点",
               sites: [
-                {
-                  name: "BlueV · 免费 AI 大模型额度汇总", url: "https://bluev.fun/free-tokens", domain: "bluev.fun/free-tokens",
-                  badge: "ok", badgeText: "已核实 · 已打开",
+                { name: "BlueV · 免费 AI 大模型额度汇总", url: "https://bluev.fun/free-tokens", domain: "bluev.fun/free-tokens",
                   desc: "汇总全网能免费领的 AI 大模型额度，按官方价折算成人民币标价，大厂和额度多的排在前面，找免费额度先看它。",
-                  price: "免费",
-                  pays: ["免费"],
-                  caveat: ""
-                },
-                {
-                  name: "MockAddress · 美国免税州地址生成器", url: "https://mockaddress.com/", domain: "mockaddress.com",
-                  badge: "ok", badgeText: "已核实 · 已打开",
+                  price: "免费" },
+                { name: "MockAddress · 美国免税州地址生成器", url: "https://mockaddress.com/", domain: "mockaddress.com",
                   desc: "一键生成美国五大免税州（AK/DE/MT/NH/OR）的地址、邮编、电话等信息，数据基于美国人口普查局与 USPS 公开数据，免注册、浏览器本地生成，可批量导出 JSON/CSV。",
-                  price: "免费",
-                  pays: ["免费"],
-                  caveat: "生成的是示例数据，只适合表单格式测试和开发调试；注册真实账户请用合法真实地址，别拿它规避平台规则。"
-                },
-                {
-                  name: "FreePhoneNum · 美国临时号码收短信", url: "https://freephonenum.com/us/receive-sms/2027599156", domain: "freephonenum.com",
-                  badge: "ok", badgeText: "已核实 · 已打开",
-                  desc: "免费美国临时号码 +1 202-759-9156 的在线收件箱，验证码短信直接在网页上看，核实时页面有 15 条近期短信。",
-                  price: "免费",
-                  pays: ["免费"],
-                  caveat: "短信内容全网公开可见，只适合临时测试，千万别用来绑重要账号或收敏感验证码。"
-                },
-                {
-                  name: "Global Access · 免费节点订阅", url: "https://zmxoo.xyz/", domain: "zmxoo.xyz",
-                  badge: "ok", badgeText: "已核实 · 已打开",
+                  price: "免费" },
+                { name: "FreePhoneNum · 美国临时号码收短信", url: "https://freephonenum.com/us/receive-sms/2027599156", domain: "freephonenum.com",
+                  desc: "免费美国临时号码 +1 202-759-9156 的在线收件箱，验证码短信直接在网页上看。",
+                  price: "免费" },
+                { name: "Global Access · 免费节点订阅", url: "https://zmxoo.xyz/", domain: "zmxoo.xyz",
                   desc: "公益免费节点订阅：Clash（Meta/Mihomo）和小火箭 Shadowrocket 都能一键导入，多地区节点、自动规则分流，站方称长期维护、持续更新。",
-                  price: "免费",
-                  pays: ["免费"],
-                  caveat: "免费公益节点速度和稳定性看运气，别在上面传敏感数据或登重要账号。"
-                },
-                {
-                  name: "看剧AI · KANJU.AI", url: "https://kanju57.com", domain: "kanju57.com",
-                  badge: "ok", badgeText: "已核实 · 已打开",
-                  desc: "免费在线看剧：电视剧、动漫、综艺、电影都有，更新跟得紧（核实时电视剧 69 部、动漫 85 部、电影 442 部），还有韩剧、日剧专区。",
-                  price: "免费",
-                  pays: ["免费"],
-                  caveat: "站内标注永久域名 kanju.ai，这个域名打不开时换永久域名试试。"
-                },
-                {
-                  name: "Gazes · 注视影视", url: "https://gazes.store", domain: "gazes.store",
-                  badge: "ok", badgeText: "已核实 · 已打开",
+                  price: "免费" },
+                { name: "看剧AI · KANJU.AI", url: "https://kanju57.com", domain: "kanju57.com",
+                  desc: "免费在线看剧：电视剧、动漫、综艺、电影都有，更新跟得紧，还有韩剧、日剧专区。",
+                  price: "免费" },
+                { name: "Gazes · 注视影视", url: "https://gazes.store", domain: "gazes.store",
                   desc: "综合影视站，电影、电视剧资源都有，国产剧、国漫、番剧、美剧都全，带豆瓣评分，适合日常追剧。",
-                  price: "免费",
-                  pays: ["免费"],
-                  caveat: ""
-                },
-                {
-                  name: "LIBVIO", url: "https://libvio.pw", domain: "libvio.pw",
-                  badge: "ok", badgeText: "已核实 · 已打开",
+                  price: "免费" },
+                { name: "LIBVIO", url: "https://libvio.pw", domain: "libvio.pw",
                   desc: "老牌影视站，电影、美剧、日韩剧、综艺、动漫都有，高清资源比较丰富，更新实时跟进。",
-                  price: "免费",
-                  pays: ["免费"],
-                  caveat: "站内提示网盘分享随时可能停止，资源失效可邮件反馈 help@libvio.com。"
-                },
-                {
-                  name: "NO视频", url: "https://novipnoad.ca", domain: "novipnoad.ca",
-                  badge: "ok", badgeText: "已核实 · 已打开",
+                  price: "免费" },
+                { name: "NO视频", url: "https://novipnoad.ca", domain: "novipnoad.ca",
                   desc: "主打海外影视，美剧、韩剧、日剧和海外电影比较全，多带官方中字，还有泰剧、动画和音乐专区。",
-                  price: "免费",
-                  pays: ["免费"],
-                  caveat: ""
-                },
-                {
-                  name: "FreeOK", url: "https://1234yy.cc", domain: "1234yy.cc",
-                  badge: "user", badgeText: "你提供 · 可打开",
+                  price: "免费" },
+                { name: "FreeOK", url: "https://1234yy.cc", domain: "1234yy.cc",
                   desc: "综合型影视站，电影、电视剧、动漫等都能找，适合当备用站。",
-                  price: "免费",
-                  pays: ["免费"],
-                  caveat: ""
-                },
-                {
-                  name: "CactusTV · 免费高清影视", url: "https://cctv.bi8bo.cyou", domain: "cctv.bi8bo.cyou",
-                  badge: "ok", badgeText: "已核实 · 已打开",
+                  price: "免费" },
+                { name: "CactusTV · 免费高清影视", url: "https://cctv.bi8bo.cyou", domain: "cctv.bi8bo.cyou",
                   desc: "免费高清影视在线观看站，首页有「今日精选」和「今晚看什么」推荐，适合日常找片看剧。",
-                  price: "免费",
-                  pays: ["免费"],
-                  caveat: ""
-                }
+                  price: "免费" }
               ]
             }
-          ],
-          footnotes: []
+          ]
         }
       ];
 
       var main = document.getElementById("main");
-      var chipsEl = document.getElementById("chips");
+      var navEl = document.getElementById("catnav");
       var countEl = document.getElementById("count");
       var emptyEl = document.getElementById("empty");
       var activeCat = "all";
@@ -457,97 +512,163 @@
         if (text != null) e.textContent = text;
         return e;
       }
+      function catCount(cat) {
+        var n = 0;
+        cat.subs.forEach(function (s) { n += s.sites.length; });
+        return n;
+      }
+      var total = 0;
+      CATS.forEach(function (c) { total += catCount(c); });
+      document.getElementById("rail-stat").textContent = total + " 个站点 · " + CATS.length + " 个大类";
 
-      function renderCard(s) {
-        var card = el("article", "card");
-        card.setAttribute("data-search", (s.name + " " + s.domain + " " + s.desc + " " + (s.price || "")).toLowerCase());
+      function initialOf(name) {
+        var first = name.replace(/^\s+/, "").charAt(0);
+        return /[a-zA-Z]/.test(first) ? first.toUpperCase() : first;
+      }
+      function searchText(s) {
+        return (s.name + " " + s.domain + " " + s.desc + " " + (s.price || "")).toLowerCase();
+      }
+      function goLink(cls) {
+        var a = el("a", cls || "go");
+        a.appendChild(document.createTextNode("打开网站 "));
+        a.appendChild(el("span", "arr", "→"));
+        return a;
+      }
+      function priceBlock(s) {
+        var p = el("div", "price");
+        p.appendChild(el("b", null, "价格"));
+        p.appendChild(document.createTextNode(s.price));
+        return p;
+      }
+      function mainBlock(s, withPriceTag) {
+        var m = el("div", "site-main");
+        m.appendChild(el("h3", null, s.name));
+        m.appendChild(el("div", "domain", s.domain));
+        m.appendChild(el("p", "desc", s.desc));
+        if (withPriceTag && s.price) m.appendChild(el("div", "mini-price", s.price));
+        return m;
+      }
 
-        var top = el("div", "card-top");
-        top.appendChild(el("h3", null, s.name));
-        var b = el("span", "badge " + s.badge, s.badgeText);
-        top.appendChild(b);
-        card.appendChild(top);
-
-        card.appendChild(el("div", "domain", s.domain));
-        card.appendChild(el("p", "desc", s.desc));
-
-        if (s.price) {
-          var p = el("div", "price");
-          var bl = el("b", null, "价格 "); p.appendChild(bl);
-          p.appendChild(document.createTextNode(s.price));
-          card.appendChild(p);
-        }
-        if (s.pays && s.pays.length) {
-          var pw = el("div", "pays");
-          pw.appendChild(el("span", "lbl", "支付"));
-          s.pays.forEach(function (pay) {
-            var dim = pay.indexOf("?") >= 0 || pay === "免费";
-            pw.appendChild(el("span", "pay" + (dim && pay !== "免费" ? " dim" : ""), pay.replace("?", "（未证实）")));
-          });
-          card.appendChild(pw);
-        }
-        if (s.caveat) card.appendChild(el("div", "caveat", s.caveat));
-
-        var a = el("a", "go", "打开网站 ↗");
+      function renderRow(s) {
+        var card = el("article", "site row-card");
+        card.setAttribute("data-search", searchText(s));
+        card.appendChild(el("div", "avatar", initialOf(s.name)));
+        card.appendChild(mainBlock(s, false));
+        var side = el("div", "site-side");
+        if (s.price) side.appendChild(priceBlock(s));
+        var a = goLink();
         a.href = s.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+        side.appendChild(a);
+        card.appendChild(side);
+        return card;
+      }
+      function renderFeature(s) {
+        var card = el("article", "site feature");
+        card.setAttribute("data-search", searchText(s));
+        card.appendChild(el("div", "avatar", initialOf(s.name)));
+        card.appendChild(mainBlock(s, false));
+        var side = el("div", "site-side");
+        if (s.price) side.appendChild(priceBlock(s));
+        var a = goLink();
+        a.href = s.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+        side.appendChild(a);
+        card.appendChild(side);
+        return card;
+      }
+      function renderMini(s) {
+        var card = el("article", "site mini");
+        card.setAttribute("data-search", searchText(s));
+        card.appendChild(el("div", "avatar", initialOf(s.name)));
+        card.appendChild(mainBlock(s, true));
+        var a = el("a", "mini-go", "→");
+        a.href = s.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+        a.setAttribute("aria-label", "打开 " + s.name);
         card.appendChild(a);
         return card;
       }
 
-      CATS.forEach(function (cat) {
-        var sec = el("section", "cat");
+      CATS.forEach(function (cat, ci) {
+        var sec = el("section", "cat" + (cat.acc ? " " + cat.acc : ""));
         sec.id = "cat-" + cat.id;
         sec.setAttribute("data-cat", cat.id);
 
         var head = el("div", "cat-head");
+        head.appendChild(el("span", "ghost", "0" + (ci + 1)));
         head.appendChild(el("h2", null, cat.name));
-        head.appendChild(el("span", "cat-note", cat.note));
+        head.appendChild(el("span", "cat-count", catCount(cat) + " 个站点"));
         sec.appendChild(head);
 
         cat.subs.forEach(function (sub) {
           if (!(cat.subs.length === 1 && sub.name === "站点")) {
-            sec.appendChild(el("div", "sub-head", sub.name));
+            var sh = el("div", "sub-head", sub.name);
+            sh.appendChild(el("span", "sub-count", sub.sites.length + " 个"));
+            sec.appendChild(sh);
           }
-          var grid = el("div", "grid");
-          sub.sites.forEach(function (s) { grid.appendChild(renderCard(s)); });
-          sec.appendChild(grid);
-        });
-
-        (cat.footnotes || []).forEach(function (fn) {
-          var box = el("div", "notebox");
-          box.appendChild(el("h4", null, fn.title));
-          var ul = el("ul");
-          fn.items.forEach(function (it) {
-            var li = el("li");
-            li.innerHTML = it;
-            ul.appendChild(li);
-          });
-          box.appendChild(ul);
-          sec.appendChild(box);
+          var wrap;
+          if (cat.id === "resources") {
+            wrap = el("div", "grp grid-mini");
+            sub.sites.forEach(function (s) { wrap.appendChild(renderMini(s)); });
+          } else if (cat.id === "voice") {
+            wrap = el("div", "grp stack");
+            sub.sites.forEach(function (s) { wrap.appendChild(renderFeature(s)); });
+          } else {
+            wrap = el("div", "grp stack");
+            sub.sites.forEach(function (s) { wrap.appendChild(renderRow(s)); });
+          }
+          sec.appendChild(wrap);
         });
 
         main.appendChild(sec);
       });
 
-      // chips
-      var chipDefs = [{ id: "all", name: "全部" }].concat(CATS.map(function (c) { return { id: c.id, name: c.name }; }));
-      chipDefs.forEach(function (d) {
-        var btn = el("button", "chip", d.name);
+      // 左栏分类导航
+      var navDefs = [{ id: "all", name: "全部", count: total }].concat(
+        CATS.map(function (c) { return { id: c.id, name: c.name, count: catCount(c) }; })
+      );
+      navDefs.forEach(function (d) {
+        var btn = el("button", "nav-item");
         btn.type = "button";
+        btn.setAttribute("data-nav", d.id);
         btn.setAttribute("aria-pressed", d.id === "all" ? "true" : "false");
-        btn.setAttribute("data-chip", d.id);
+        btn.appendChild(el("span", null, d.name));
+        btn.appendChild(el("span", "nav-count", d.count));
         btn.addEventListener("click", function () {
-          activeCat = d.id;
-          chipsEl.querySelectorAll(".chip").forEach(function (c) {
-            c.setAttribute("aria-pressed", c.getAttribute("data-chip") === activeCat ? "true" : "false");
-          });
-          applyFilter();
+          setActiveCat(d.id);
+          if (d.id === "all") {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          } else {
+            jumpTo(d.id);
+          }
         });
-        chipsEl.appendChild(btn);
+        navEl.appendChild(btn);
       });
 
-      var total = 0;
-      CATS.forEach(function (c) { c.subs.forEach(function (s) { total += s.sites.length; }); });
+      function jumpTo(id) {
+        var sec = document.getElementById("cat-" + id);
+        if (!sec) return;
+        sec.scrollIntoView({ behavior: "smooth", block: "start" });
+        sec.classList.remove("flash");
+        void sec.offsetWidth;
+        sec.classList.add("flash");
+        setTimeout(function () { sec.classList.remove("flash"); }, 950);
+      }
+      document.querySelectorAll("[data-jump]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var id = b.getAttribute("data-jump");
+          setActiveCat(id);
+          jumpTo(id);
+        });
+      });
+
+      function setActiveCat(id) {
+        activeCat = id;
+        navEl.querySelectorAll(".nav-item").forEach(function (n) {
+          var on = n.getAttribute("data-nav") === activeCat;
+          n.classList.toggle("on", on);
+          n.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        applyFilter();
+      }
 
       function applyFilter() {
         var q = document.getElementById("q").value.trim().toLowerCase();
@@ -555,31 +676,39 @@
         document.querySelectorAll("section.cat").forEach(function (sec) {
           var catMatch = activeCat === "all" || sec.getAttribute("data-cat") === activeCat;
           var secVisible = 0;
-          sec.querySelectorAll(".card").forEach(function (card) {
-            var ok = catMatch && (!q || card.getAttribute("data-search").indexOf(q) >= 0);
-            card.classList.toggle("hidden", !ok);
-            if (ok) { secVisible++; visible++; }
+          sec.querySelectorAll(".site").forEach(function (site) {
+            var ok = catMatch && (!q || site.getAttribute("data-search").indexOf(q) >= 0);
+            site.classList.toggle("hidden", !ok);
+            if (ok) secVisible++;
           });
-          sec.querySelectorAll(".grid").forEach(function (g) {
+          sec.querySelectorAll(".grp").forEach(function (g) {
             var any = false;
-            g.querySelectorAll(".card").forEach(function (c) { if (!c.classList.contains("hidden")) any = true; });
+            g.querySelectorAll(".site").forEach(function (s) { if (!s.classList.contains("hidden")) any = true; });
             g.classList.toggle("hidden", !any);
           });
           sec.querySelectorAll(".sub-head").forEach(function (h) {
             var g = h.nextElementSibling;
             h.classList.toggle("hidden", !g || g.classList.contains("hidden"));
           });
-          sec.querySelectorAll(".notebox").forEach(function (n) {
-            n.classList.toggle("hidden", !(catMatch && !q));
-          });
           sec.classList.toggle("hidden", secVisible === 0);
+          visible += secVisible;
         });
         emptyEl.style.display = visible === 0 ? "block" : "none";
         countEl.textContent = "共收录 " + total + " 个站点" + (visible !== total ? " · 当前显示 " + visible + " 个" : "");
+
+        // 可见卡片逐个错峰弹入
+        var shown = [];
+        document.querySelectorAll(".site:not(.hidden)").forEach(function (s) { shown.push(s); });
+        shown.forEach(function (s) { s.classList.remove("pop"); s.style.animationDelay = "0ms"; });
+        void main.offsetWidth;
+        shown.forEach(function (s, i) {
+          s.style.animationDelay = (i % 10) * 45 + "ms";
+          s.classList.add("pop");
+        });
       }
 
       document.getElementById("q").addEventListener("input", applyFilter);
-      applyFilter();
+      setActiveCat("all");
     </script>
   </body>
 </html>
