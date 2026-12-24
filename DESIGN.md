@@ -73,6 +73,7 @@ motion:
 
 - **CYBER**：霓虹青 #00f0ff + 品红 #ff2bd6，WebGL 域扭曲噪声 + 透视霓虹网格，故障字，扫描线，直角（圆角 0）。
 - **MELANCHOLY**：蓝灰衬线，canvas 雨 + 雾 + 月晕 + 涟漪 + 尘，圆角 16px、胶囊按钮。
+- 背景另有 10 组电影胶片动态渐变层（波光粼粼，自动循环，深底浓色；选择页不透底，配色牌在左下角），2026-12-24 定版，不许删。
 - 每次访问先过风格选择页（`GATE_EVERY_VISIT = true`，localStorage 键 `tak-theme`，
   `?theme=cyber|melancholy` 可跳过，顶栏「◐ 风格」重开选择页）。
 
