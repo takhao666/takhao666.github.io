@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#04050b">
+<meta name="description" content="TAK. 我自己在用的站都收在这里：买号、克隆声音、找资源、看线报，打开就能用。">
+<meta property="og:title" content="TAK.">
+<meta property="og:description" content="买号、克隆声音、找资源、看线报，打开就能用。">
+<meta property="og:type" content="website">
 <title>TAK.</title>
 <style>
 /* =========================================================
@@ -32,7 +36,7 @@ code{font-family:var(--f-mono)}
   --r:0px;--gr:0px;
 }
 [data-theme="melancholy"]{
-  --bg:#0a0d12;--fg:#c3cad6;--muted:#6f7a8b;--soft:#8f9aab;
+  --bg:#0a0d12;--fg:#c3cad6;--muted:#778394;--soft:#8f9aab;
   --line:rgba(165,180,205,.13);--card:rgba(18,23,31,.5);--top:rgba(10,13,18,.6);
   --a:#8fa6c4;--b:#b09aa8;
   --c0:#8fa6c4;--c1:#a79bb8;--c2:#8aa79f;--c3:#b8a58c;
@@ -54,31 +58,13 @@ code{font-family:var(--f-mono)}
 [data-theme="cyber"] .grain{opacity:.06}
 [data-theme="melancholy"] .grain{opacity:.08}
 html.no-gl[data-theme="cyber"]{background:radial-gradient(ellipse at 20% 10%,#2a0a3a,#04050b 55%),#04050b}
-
-/* ---------- 2b. FILM GRADIENT（10组电影胶片动态渐变·自动循环） ---------- */
-#filmGrad{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:.97;filter:saturate(1.65) contrast(1.08)}
-#fgVeil{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,6,12,.05),rgba(5,6,12,.22) 55%,rgba(5,6,12,.48))}
-#fgGate{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:1;filter:saturate(1.65) contrast(1.08)}
-#fgGate .fg-l{position:absolute;inset:-18%;opacity:0;transition:opacity 1.8s ease}
-#fgGate .fg-l.on{opacity:1}
-#fgGate .fg-b{position:absolute;border-radius:50%;filter:blur(44px);mix-blend-mode:screen;animation:fgdrift 10s ease-in-out infinite alternate}
-#gate .opt{z-index:1}
-html .hero .hero-t,html .hero .lead{text-shadow:0 2px 26px rgba(0,0,0,.6)}
-#filmGrad .fg-l{position:absolute;inset:-18%;opacity:0;transition:opacity 1.8s ease}
-#filmGrad .fg-l.on{opacity:1}
-#filmGrad .fg-b{position:absolute;border-radius:50%;filter:blur(44px);mix-blend-mode:screen;animation:fgdrift 10s ease-in-out infinite alternate}
-@keyframes fgdrift{from{transform:translate(-4%,-2%) scale(1)}to{transform:translate(7%,6%) scale(1.2)}}
-#filmGrad .fg-sweep{position:absolute;inset:-45%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.20) 50%,transparent 60%);mix-blend-mode:screen;animation:fgsweep 5.2s ease-in-out infinite}
-@keyframes fgsweep{0%{transform:translateX(-55%)}55%,100%{transform:translateX(55%)}}
-#fgTag{position:fixed;left:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:55;padding:7px 13px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(0,0,0,.38);backdrop-filter:blur(8px);color:#fff;font:italic 12px Georgia,serif;letter-spacing:.06em;cursor:pointer}
-#fgTag:active{transform:scale(.96)}
 #app{position:relative;z-index:1}
 .prog{position:fixed;left:0;right:0;top:0;height:2px;z-index:60;display:none}
 [data-theme="cyber"] .prog,[data-theme="melancholy"] .prog{display:block}
 .prog i{display:block;height:100%;transform-origin:0 0;transform:scaleX(0);background:linear-gradient(90deg,var(--a),var(--b))}
 
 /* ---------- 3. STYLE GATE（风格选择页） ---------- */
-#gate{position:fixed;inset:0;z-index:100;display:none;flex-direction:column;background:#07080d;overflow:hidden}
+#gate{position:fixed;inset:0;z-index:100;display:none;flex-direction:column;background:#000}
 #gate.open{display:flex}
 #gate.go-cyber{pointer-events:none;animation:gcyber .56s steps(8) forwards}
 #gate.go-melancholy{pointer-events:none;animation:gmel .9s ease forwards}
@@ -100,14 +86,14 @@ html .hero .hero-t,html .hero .lead{text-shadow:0 2px 26px rgba(0,0,0,.6)}
 [data-theme="gate"] .g-x{display:none!important}
 @media(min-width:760px){#gate{flex-direction:row}.opt:hover{flex:1.4}}
 
-.opt-cyber{background:radial-gradient(ellipse at 50% 120%,rgba(42,10,58,.30),rgba(4,5,11,.52) 62%);color:#d8f8ff;font-family:"Rajdhani","DIN Alternate","Bahnschrift","PingFang SC",sans-serif}
+.opt-cyber{background:radial-gradient(ellipse at 50% 120%,#2a0a3a,#04050b 62%);color:#d8f8ff;font-family:"Rajdhani","DIN Alternate","Bahnschrift","PingFang SC",sans-serif}
 .opt-cyber::before{content:"";position:absolute;inset:-40% -10% -10%;z-index:0;background-image:linear-gradient(rgba(0,240,255,.24) 1px,transparent 1px),linear-gradient(90deg,rgba(0,240,255,.24) 1px,transparent 1px);background-size:38px 38px;transform:perspective(380px) rotateX(58deg);transform-origin:50% 100%;animation:gridmove 3s linear infinite;-webkit-mask-image:linear-gradient(transparent,#000 70%);mask-image:linear-gradient(transparent,#000 70%)}
 .opt-cyber::after{content:"";position:absolute;inset:0;z-index:1;background:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px)}
 @keyframes gridmove{to{background-position:0 38px}}
 .opt-cyber .g-title{letter-spacing:.14em;text-shadow:0 0 18px #00f0ff,0 0 44px rgba(255,43,214,.6)}
 .opt-cyber .g-go{color:#00f0ff;box-shadow:0 0 14px rgba(0,240,255,.35) inset;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))}
 
-.opt-mel{background:linear-gradient(rgba(16,21,28,.30),rgba(9,11,15,.52));color:#c3cad6;font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif}
+.opt-mel{background:linear-gradient(#10151c,#090b0f);color:#c3cad6;font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif}
 .opt-mel::before{content:"";position:absolute;inset:0;z-index:0;opacity:.85;
   background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='260'><g stroke='%23a9bcd6' stroke-opacity='.4' stroke-width='1' stroke-linecap='round'><path d='M20 10l-4 34M70 90l-5 40M115 30l-4 30M40 160l-5 44M100 200l-4 36M8 230l-3 22'/></g></svg>") 0 0/140px 260px,
   url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='210' height='390'><g stroke='%23c4d2e6' stroke-opacity='.3' stroke-width='1.2' stroke-linecap='round'><path d='M30 20l-6 52M120 140l-7 60M185 50l-6 46M60 250l-7 66M150 300l-6 52'/></g></svg>") 0 0/210px 390px;
@@ -254,6 +240,14 @@ html.js .rv.in{opacity:1}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv{opacity:1;translate:none;filter:none}
 }
+/* ---------- 8. 可用性打磨（2026-12-24 按谷歌设计规范） ---------- */
+.tile:focus-visible,.card:focus-visible,.sw:focus-visible,.g-x:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.search:focus-within{outline:2px solid var(--a);outline-offset:2px}
+.tc,.stats b,.pr,.ct,code{font-variant-numeric:tabular-nums}
+.g-x{width:44px;height:44px}
+.sw{height:44px}
+.g-last{font-size:12px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 <noscript><style>#gate{display:none!important}.rv{opacity:1!important;translate:none!important;filter:none!important}</style></noscript>
 </head>
@@ -261,9 +255,6 @@ html.js .rv.in{opacity:1}
 
 <canvas id="fxGL"></canvas>
 <canvas id="fx2D"></canvas>
-<div id="filmGrad" aria-hidden="true"><div class="fg-sweep"></div></div>
-<div id="fgVeil" aria-hidden="true"></div>
-<button id="fgTag" aria-label="切换渐变配色"></button>
 <div class="layer vig"></div>
 <div class="layer scan"></div>
 <div class="layer grain"></div>
@@ -295,7 +286,7 @@ html.js .rv.in{opacity:1}
     <div class="logo">TAK<i>.</i></div>
     <label class="search">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="搜站点、品类…" autocomplete="off">
+      <input id="q" type="search" placeholder="搜站点、品类…" autocomplete="off" aria-label="搜索站点" enterkeyhint="search">
     </label>
     <button class="sw" id="swBtn" aria-label="切换界面风格">◐ 风格</button>
   </header>
@@ -311,7 +302,8 @@ html.js .rv.in{opacity:1}
       </div>
       <div class="idx"><span id="idxL">INDEX · LIVE · 33 SITES</span><em>点格子筛选 ↓</em></div>
     </section>
-    <nav class="tiles" id="tiles" aria-label="分类"><button class="tile rv in" data-i="0" style="--ca:var(--c0)"><span class="tn">账号购买</span><span class="tc">10</span><span class="ts">社交号、AI 账号代充、接码</span><span class="th">点格子筛选</span></button><button class="tile rv in" data-i="1" style="--ca:var(--c1)"><span class="tn">声音克隆</span><span class="tc">1</span><span class="ts">OmniVoice 免费版</span><span class="th">点格子筛选</span></button><button class="tile rv in" data-i="2" style="--ca:var(--c2)"><span class="tn">资源</span><span class="tc">11</span><span class="ts">免费额度、地址号码、节点、影视</span><span class="th">点格子筛选</span></button><button class="tile rv in" data-i="3" style="--ca:var(--c3)"><span class="tn">线报论坛</span><span class="tc">11</span><span class="ts">综合线报、VPS / AI 免费资源、电商好价</span><span class="th">点格子筛选</span></button></nav>
+    <nav class="tiles" id="tiles" aria-label="分类"><button class="tile rv in" data-i="0" aria-pressed="false" style="--ca:var(--c0)"><span class="tn">账号购买</span><span class="tc">10</span><span class="ts">社交号、AI 账号代充、接码</span><span class="th">点格子筛选</span></button><button class="tile rv in" data-i="1" aria-pressed="false" style="--ca:var(--c1)"><span class="tn">声音克隆</span><span class="tc">1</span><span class="ts">OmniVoice 免费版</span><span class="th">点格子筛选</span></button><button class="tile rv in" data-i="2" aria-pressed="false" style="--ca:var(--c2)"><span class="tn">资源</span><span class="tc">11</span><span class="ts">免费额度、地址号码、节点、影视</span><span class="th">点格子筛选</span></button><button class="tile rv in" data-i="3" aria-pressed="false" style="--ca:var(--c3)"><span class="tn">线报论坛</span><span class="tc">11</span><span class="ts">综合线报、VPS / AI 免费资源、电商好价</span><span class="th">点格子筛选</span></button></nav>
+    <p class="sr-only" id="live" aria-live="polite"></p>
     <div id="list"><section class="sec" style="--ca:var(--c0)"><div class="sh rv in"><span class="no">01</span><h2 class="scr">账号购买</h2><span class="ct">10 个站点</span></div><div class="gh rv in"><b>社交账号</b><span>5 个</span><i></i></div><div class="grid"><a class="card rv in" style="--ca:var(--c0)" href="https://xkz.acceboy.com" target="_blank" rel="noopener noreferrer"><i class="c2"></i><span class="ico">账</span><div class="bd"><h3>账号星球 AccountBoy</h3><code>xkz.acceboy.com</code><p class="ds">海外社交号最全，电报、脸书、X、苹果号齐全，还有AI账号等。</p><p class="pr"><b>价格</b>Telegram ¥9.9 · TikTok ¥15 起 · X ¥20 · ChatGPT Plus ¥140 · Claude Pro ¥150 · Netflix ¥28</p></div><span class="go pill">打开网站 →</span></a><a class="card rv in" style="--ca:var(--c0)" href="https://zhanghaole.com" target="_blank" rel="noopener noreferrer"><i class="c2"></i><span class="ico">账</span><div class="bd"><h3>账号乐</h3><code>zhanghaole.com</code><p class="ds">专卖海外账号，下单免注册，卡密直接发到邮箱，方便快捷又省心。</p><p class="pr"><b>价格</b>美国 Telegram 三年号 ¥15 · X 账号 ¥8–20 · Facebook ¥9 · Apple ID ¥15.88 · Gmail 老号 ¥35</p></div><span class="go pill">打开网站 →</span></a><a class="card rv in" style="--ca:var(--c0)" href="https://ritann.ccwu.cc" target="_blank" rel="noopener noreferrer"><i class="c2"></i><span class="ico">R</span><div class="bd"><h3>Rita 二号 · 小红书账号店铺</h3><code>ritann.ccwu.cc</code><p class="ds">专卖小红书账号，客服走电报联系，站内设有补货通知频道可以看。</p></div><span class="go pill">打开网站 →</span></a><a class="card rv in" style="--ca:var(--c0)" href="https://yyjh188.top?from=8004" target="_blank" rel="noopener noreferrer"><i class="c2"></i><span class="ico">发</span><div class="bd"><h3>发卡站 · yyjh188.top</h3><code>yyjh188.top?from=8004</code><p class="ds">社交账号类发卡商品链接，点开就能直接购买，方便快捷又很省心。</p></div><span class="go pill">打开网站 →</span></a><a class="card rv in" style="--ca:var(--c0)" href="https://f.sdyck.com/shop/ZRFZG6DX" target="_blank" rel="noopener noreferrer"><i class="c2"></i><span class="ico">发</span><div class="bd"><h3>发卡店铺 · f.sdyck.com</h3><code>f.sdyck.com/shop/ZRFZG6DX</code><p class="ds">社交账号类发卡店铺链接，点开就能直接购买，方便快捷又很省心。</p></div><span class="go pill">打开网站 →</span></a></div><div class="gh rv in"><b>AI 账号 / API 额度</b><span>4 个</span><i></i></div><div class="grid"><a class="card rv in" style="--ca:var(--c0)" href="https://98-xj.com" target="_blank" rel="noopener noreferrer"><i class="c2"></i><span class="ico">小</span><div class="bd"><h3>小久卡网</h3><code>98-xj.com</code><p class="ds">AI订阅代充到自己账号，无需密码，三十天按比例质保，放心用。</p><p class="pr"><b>价格</b>ChatGPT Plus ¥110/月 · Pro 200 ¥1020 · Claude Pro ¥148 · Max 20x ¥1580 · Grok Plus ¥51</p></div><span class="go pill">打开网站 →</span></a><a class="card rv in" style="--ca:var(--c0)" href="https://goplus.pro" target="_blank" rel="noopener noreferrer"><i class="c2"></i><span class="ico">G</span><div class="bd"><h3>GoPlus</h3><code>goplus.pro</code><p class="ds">AI订阅代充，充自己账号不用密码，小店自助下单加人工来交付。</p><p class="pr"><b>价格</b>ChatGPT Plus ¥165 起 · Pro 100/200/500 为 ¥830 / ¥1500 / ¥4000 每月</p></div><span class="go pill">打开网站 →</span></a><a class="card rv in" style="--ca:var(--c0)" href="https://cocodot.co" target="_blank" rel="noopener noreferrer"><i class="c2"></i><span class="ico">C</span><div class="bd"><h3>Cocodot</h3><code>cocodot.co</code><p class="ds">中转API换个地址就能用GPT系列，按量计费，另有虚拟卡卖。</p><p class="pr"><b>价格</b>按 token 用量计费；虚拟卡开卡 $9.9 一次性、充值 3%、$1/月活跃费</p></div><span class="go pill">打开网站 →</span></a><a class="card rv in" style="--ca:var(--c0)" href="https://aipaycards.com" target="_blank" rel="noopener noreferrer"><i class="c2"></i><span class="ico">A</span><div class="bd"><h3>AIPayCards 爱付卡</h3><code>aipaycards.com</code><p class="ds">专为AI订阅开的虚拟卡，支持大陆个人与企业，余额也均可提现。</p><p class="pr"><b>价格</b>开卡费 0.2–1.2 USDT（按卡档）</p></div><span class="go pill">打开网站 →</span></a></div><div class="gh rv in"><b>手机号 / 接码</b><span>1 个</span><i></i></div><div class="grid"><a class="card rv in" style="--ca:var(--c0)" href="https://daputao.me" target="_blank" rel="noopener noreferrer"><i class="c2"></i><span class="ico">大</span><div class="bd"><h3>大葡萄 Daputao</h3><code>daputao.me</code><p class="ds">全球短信接码，百余个项目，宣称真实卡号，需注册登录后才能用。</p><p class="pr"><b>价格</b>30 元起充（多国实卡）</p></div><span class="go pill">打开网站 →</span></a></div></section><section class="sec" style="--ca:var(--c1)"><div class="sh rv in"><span class="no">02</span><h2 class="scr">声音克隆</h2><span class="ct">1 个站点</span></div><div class="gh rv in"><b>声音克隆平台</b><span>1 个</span><i></i></div><div class="grid"><a class="card rv in feat" style="--ca:var(--c1)" href="https://huggingface.co/spaces/k2-fsa/OmniVoice" target="_blank" rel="noopener noreferrer"><i class="c2"></i><span class="ico">O</span><div class="bd"><h3>OmniVoice 声音克隆 · 免费版</h3><code>huggingface.co/spaces/k2-fsa/OmniVoice</code><p class="ds">官方在线克隆声音，三到十秒参考音，支持六百多种语言可供选择。</p><p class="pr"><b>价格</b>免费（公共 ZeroGPU 额度）</p></div><span class="go pill">打开网站 →</span></a></div></section><section class="sec" style="--ca:var(--c2)"><div class="sh rv in"><span class="no">03</span><h2 class="scr">资源</h2><span class="ct">11 个站点</span></div><div class="grid"><a class="card rv in" style="--ca:var(--c2)" href="https://bluev.fun/free-tokens" target="_blank" rel="noopener noreferrer"><i class="c2"></i><span class="ico">B</span><div class="bd"><h3>BlueV · 免费 AI 大模型额度汇总</h3><code>bluev.fun/free-tokens</code><p class="ds">汇总全网免费AI额度，按官方价折算，大厂额度排前面，先看它。</p><p class="tg">免费</p></div><span class="go dot">→</span></a><a class="card rv in" style="--ca:var(--c2)" href="https://mockaddress.com" target="_blank" rel="noopener noreferrer"><i class="c2"></i><span class="ico">M</span><div class="bd"><h3>MockAddress · 美国免税州地址生成器</h3><code>mockaddress.com</code><p class="ds">一键生成美国免税州地址与电话，本地生成，可批量导出后再使用。</p><p class="tg">免费</p></div><span class="go dot">→</span></a><a class="card rv in" style="--ca:var(--c2)" href="https://freephonenum.com" target="_blank" rel="noopener noreferrer"><i class="c2"></i><span class="ico">F</span><div class="bd"><h3>FreePhoneNum · 美国临时号码收短信</h3><code>freephonenum.com</code><p class="ds">免费美国临时号码，在线收件箱，验证码短信直接在网页上面查看。</p><p class="tg">免费</p></div><span class="go dot">→</span></a><a class="card rv in" style="--ca:var(--c2)" href="https://zmxoo.xyz" target="_blank" rel="noopener noreferrer"><i class="c2"></i><span class="ico">G</span><div class="bd"><h3>Global Access · 免费节点订阅</h3><code>zmxoo.xyz</code><p class="ds">公益免费节点订阅，支持Clash与小火箭，一键导入就能使用。</p><p class="tg">免费</p></div><span class="go dot">→</span></a><a class="card rv in" style="--ca:var(--c2)" href="https://kanju57.com" target="_blank" rel="noopener noreferrer"><i class="c2"></i><span class="ico">看</span><div class="bd"><h3>看剧AI · KANJU.AI</h3><code>kanju57.com</code><p class="ds">免费在线看剧，剧集动漫综艺电影全，更新紧跟，韩剧日剧有专区。</p><p class="tg">免费</p></div><span class="go dot">→</span></a><a class="card rv in" style="--ca:var(--c2)" href="https://gazes.store" target="_blank" rel="noopener noreferrer"><i class="c2"></i><span class="ico">G</span><div class="bd"><h3>Gazes · 注视影视</h3><code>gazes.store</code><p class="ds">综合影视站，电影电视剧资源齐全，国产美剧番剧都带有豆瓣评分。</p><p class="tg">免费</p></div><span class="go dot">→</span></a><a class="card rv in" style="--ca:var(--c2)" href="https://libvio.pw" target="_blank" rel="noopener noreferrer"><i class="c2"></i><span class="ico">L</span><div class="bd"><h3>LIBVIO</h3><code>libvio.pw</code><p class="ds">老牌影视站，电影美剧日韩剧综艺动漫全，高清资源更新实时在线。</p><p class="tg">免费</p></div><span class="go dot">→</span></a><a class="card rv in" style="--ca:var(--c2)" href="https://novipnoad.ca" target="_blank" rel="noopener noreferrer"><i class="c2"></i><span class="ico">N</span><div class="bd"><h3>NO视频</h3><code>novipnoad.ca</code><p class="ds">主打海外影视，美剧韩剧日剧全，多带中字，泰剧动画音乐也都有。</p><p class="tg">免费</p></div><span class="go dot">→</span></a><a class="card rv in" style="--ca:var(--c2)" href="https://1234yy.cc" target="_blank" rel="noopener noreferrer"><i class="c2"></i><span class="ico">F</span><div class="bd"><h3>FreeOK</h3><code>1234yy.cc</code><p class="ds">综合影视站，电影电视剧动漫都能找到，适合拿来当备用站来使用。</p><p class="tg">免费</p></div><span class="go dot">→</span></a><a class="card rv in" style="--ca:var(--c2)" href="https://cctv.bi8bo.cyou" target="_blank" rel="noopener noreferrer"><i class="c2"></i><span class="ico">C</span><div class="bd"><h3>CactusTV · 免费高清影视</h3><code>cctv.bi8bo.cyou</code><p class="ds">免费高清影视站，首页有每日精选推荐，适合日常找片看剧时使用。</p><p class="tg">免费</p></div><span class="go dot">→</span></a><a class="card rv in" style="--ca:var(--c2)" href="https://pan.happy-day.bond/#/" target="_blank" rel="noopener noreferrer"><i class="c2"></i><span class="ico">聚</span><div class="bd"><h3>聚盘 · 网盘资源聚合</h3><code>pan.happy-day.bond/#/</code><p class="ds">网盘资源聚合站，夸克影视赚钱教学书籍全，571站内搜关键词。</p><p class="tg">571 条资源 · 免登录浏览</p></div><span class="go dot">→</span></a></div></section><section class="sec" style="--ca:var(--c3)"><div class="sh rv in"><span class="no">04</span><h2 class="scr">线报论坛</h2><span class="ct">11 个站点</span></div><div class="gh rv in"><b>综合线报论坛</b><span>4 个</span><i></i></div><div class="grid"><a class="card rv in" style="--ca:var(--c3)" href="https://www.hxm5.com" target="_blank" rel="noopener noreferrer"><i class="c2"></i><span class="ico">线</span><div class="bd"><h3>线报屋</h3><code>www.hxm5.com</code><p class="ds">综合线报站，电商好价银行立减话费，帖子每几分钟就会有一条新。</p><p class="tg">11-30 01:08 有新帖 · 免登录浏览</p></div><span class="go dot">→</span></a><a class="card rv in" style="--ca:var(--c3)" href="https://www.zuankeba.cn" target="_blank" rel="noopener noreferrer"><i class="c2"></i><span class="ico">赚</span><div class="bd"><h3>赚客吧</h3><code>www.zuankeba.cn</code><p class="ds">综合羊毛线报老论坛，二零零七年至今，当天就更新九十五条帖子。</p><p class="tg">11-29 更新 95 条 · 免登录浏览</p></div><span class="go dot">→</span></a><a class="card rv in" style="--ca:var(--c3)" href="https://k.meinb.com" target="_blank" rel="noopener noreferrer"><i class="c2"></i><span class="ico">美</span><div class="bd"><h3>美泡泡</h3><code>k.meinb.com</code><p class="ds">实时线报聚合站，好单每分钟更新，与线报酷同源信息流互为备份。</p><p class="tg">11-30 01:07 有新帖 · 免登录浏览</p></div><span class="go dot">→</span></a><a class="card rv in" style="--ca:var(--c3)" href="https://new.ixbk.fun" target="_blank" rel="noopener noreferrer"><i class="c2"></i><span class="ico">线</span><div class="bd"><h3>线报酷</h3><code>new.ixbk.fun</code><p class="ds">实时线报聚合站，好单每分钟更新，与美泡泡同源信息流互为备份。</p><p class="tg">11-30 01:07 有新帖 · 免登录浏览</p></div><span class="go dot">→</span></a></div><div class="gh rv in"><b>服务器 / VPS / AI 免费资源</b><span>4 个</span><i></i></div><div class="grid"><a class="card rv in" style="--ca:var(--c3)" href="https://www.nodeseek.com" target="_blank" rel="noopener noreferrer"><i class="c2"></i><span class="ico">N</span><div class="bd"><h3>NodeSeek</h3><code>www.nodeseek.com</code><p class="ds">服务器AI免费额度拼车情报站，帖子更新快，浏览免登录就可看。</p><p class="tg">核查时刚更新 · 浏览免登录，发帖才要账号</p></div><span class="go dot">→</span></a><a class="card rv in" style="--ca:var(--c3)" href="https://linux.do/latest" target="_blank" rel="noopener noreferrer"><i class="c2"></i><span class="ico">L</span><div class="bd"><h3>Linux.do 全球讨论</h3><code>linux.do/latest</code><p class="ds">全球最新话题实时更新，不用登录就能看，当天新帖全部都在这里。</p><p class="tg">每天数十帖 · 免登录浏览</p></div><span class="go dot">→</span></a><a class="card rv in" style="--ca:var(--c3)" href="https://lowendspirit.com" target="_blank" rel="noopener noreferrer"><i class="c2"></i><span class="ico">H</span><div class="bd"><h3>LowEndSpirit</h3><code>lowendspirit.com</code><p class="ds">低价VPS特价交易论坛，全站黑五特价帖不断，不登录也都能看。</p><p class="tg">12-01 有新帖 · 免登录浏览</p></div><span class="go dot">→</span></a><a class="card rv in" style="--ca:var(--c3)" href="https://www.v2ex.com" target="_blank" rel="noopener noreferrer"><i class="c2"></i><span class="ico">V</span><div class="bd"><h3>V2EX</h3><code>www.v2ex.com</code><p class="ds">技术社区，附带免费AI软件赠送信息，帖子更新很快可以直接看。</p><p class="tg">核查时刚更新 · 免登录浏览</p></div><span class="go dot">→</span></a></div><div class="gh rv in"><b>电商好价社区</b><span>1 个</span><i></i></div><div class="grid"><a class="card rv in" style="--ca:var(--c3)" href="https://www.smzdm.com" target="_blank" rel="noopener noreferrer"><i class="c2"></i><span class="ico">什</span><div class="bd"><h3>什么值得买</h3><code>www.smzdm.com</code><p class="ds">电商好价优惠券大社区，首页内容均为当天更新发布，很值得一看。</p><p class="tg">11-30 当天更新 · 免登录浏览</p></div><span class="go dot">→</span></a></div><div class="gh rv in"><b>编辑精选线报站</b><span>2 个</span><i></i></div><div class="grid"><a class="card rv in" style="--ca:var(--c3)" href="https://lubaoba.com" target="_blank" rel="noopener noreferrer"><i class="c2"></i><span class="ico">撸</span><div class="bd"><h3>撸爆吧</h3><code>lubaoba.com</code><p class="ds">编辑精选好价线报站，外卖话费油卡会员，当日已经更新三十九条。</p><p class="tg">当日更新 39 条 · 免登录浏览</p></div><span class="go dot">→</span></a><a class="card rv in" style="--ca:var(--c3)" href="https://www.iqnew.com" target="_blank" rel="noopener noreferrer"><i class="c2"></i><span class="ico">爱</span><div class="bd"><h3>爱Q生活网</h3><code>www.iqnew.com</code><p class="ds">QQ微信银行话费活动线报站，编辑博客更新，每日都有更新可看。</p><p class="tg">11-29 有更新 · 免登录浏览</p></div><span class="go dot">→</span></a></div></section></div>
   </main>
 
@@ -411,15 +403,16 @@ function render(){
     html+='</section>';
   });
   listEl.innerHTML=shown?html:'<p class="empty">没有匹配的站点</p>';
+  const lv=$('#live'); if(lv)lv.textContent=shown?`共 ${shown} 个站点`:'没有匹配的站点';
   observe();
 }
 function buildTiles(){
-  tilesEl.innerHTML=CATS.map((C,i)=>`<button class="tile rv" data-i="${i}" style="--ca:var(--c${i})"><span class="tn">${C.n}</span><span class="tc">${DATA.filter(s=>s[0]===i).length}</span><span class="ts">${C.s}</span><span class="th">点格子筛选</span></button>`).join('');
+  tilesEl.innerHTML=CATS.map((C,i)=>`<button class="tile rv" data-i="${i}" aria-pressed="false" style="--ca:var(--c${i})"><span class="tn">${C.n}</span><span class="tc">${DATA.filter(s=>s[0]===i).length}</span><span class="ts">${C.s}</span><span class="th">点格子筛选</span></button>`).join('');
 }
 tilesEl.addEventListener('click',e=>{
   const b=e.target.closest('.tile'); if(!b)return;
   const i=+b.dataset.i; state.cat=state.cat===i?-1:i;
-  $$('.tile').forEach(t=>t.classList.toggle('on',+t.dataset.i===state.cat));
+  $$('.tile').forEach(t=>{const on=+t.dataset.i===state.cat;t.classList.toggle('on',on);t.setAttribute('aria-pressed',on)});
   try{render()}catch(err){filterFallback()}
   listEl.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
 });
@@ -671,41 +664,6 @@ setTimeout(()=>$$('.rv').forEach(e=>e.classList.add('in')),2000); /* 安全网�
   if(q==='cyber'||q==='melancholy'){setTheme(q);return}
   if(!GATE_EVERY_VISIT&&(saved==='cyber'||saved==='melancholy')){setTheme(saved);return}
   openGate();
-})();
-</script>
-
-<script>
-/* 10组电影胶片级动态渐变：自动循环 + 波光扫过（源自 @lwssfxhj 帖视频逐帧取色） */
-(function(){
-var P=[["Parisian Dawn","#f6d9d7","#e2a3b4","#3d2f3a","#9a6b84"],
-["Nordic Winter","#cfe8e4","#6fa3a8","#0d1d20","#2e5a5e"],
-["Tokyo Midnight","#f0d29a","#b08a4a","#101a14","#4a5a3a"],
-["California Haze","#f6c39c","#d97e63","#1c1620","#7a4548"],
-["Hong Kong 1962","#f2a18c","#c05048","#0c2420","#17504a"],
-["Arrakis Gold","#f2d8a8","#d9a85c","#20160e","#8a6238"],
-["Ocean Solitude","#bfe3e6","#6fb3c4","#081826","#1d5a74"],
-["Silver Gelatin","#eceee8","#b4b8b0","#10161a","#565e5a"],
-["Roman Afternoon","#f2cdaa","#d98f66","#1a1a10","#6b6a3a"],
-["Seoul Afterglow","#f4c4e2","#c483b8","#0e1428","#5a4486"]];
-var box=document.getElementById('filmGrad'),tag=document.getElementById('fgTag'),layers=[],cur=0;
-var gate=document.getElementById('gate'),gbox=document.createElement('div');gbox.id='fgGate';gbox.setAttribute('aria-hidden','true');
-if(gate)gate.insertBefore(gbox,gate.firstChild);
-P.forEach(function(p){
-  var l=document.createElement('div');l.className='fg-l';
-  l.style.background='linear-gradient(135deg,'+p[3]+',#05060c 72%)';
-  l.innerHTML='<div class="fg-b" style="width:78%;height:62%;left:-12%;top:-8%;background:'+p[2]+';opacity:.92"></div>'
-    +'<div class="fg-b" style="width:72%;height:68%;right:-14%;bottom:-10%;background:'+p[4]+';opacity:.95;animation-delay:-5s"></div>'
-    +'<div class="fg-b" style="width:44%;height:40%;left:6%;top:2%;background:'+p[1]+';opacity:.55;animation-delay:-2.5s"></div>'
-    +'<div class="fg-b" style="width:36%;height:34%;right:10%;top:34%;background:'+p[1]+';opacity:.30;animation-delay:-7s"></div>';
-  box.insertBefore(l,box.firstChild);layers.push(l);
-  var l2=l.cloneNode(true);gbox.appendChild(l2);layers.push(l2);
-});
-function show(i){cur=i;layers.forEach(function(l,j){l.classList.toggle('on',Math.floor(j/2)===i)});tag.textContent='✦ '+P[i][0];}
-show(0);
-var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,timer=null;
-function restart(){clearInterval(timer);if(!reduce)timer=setInterval(function(){if(!document.hidden)show((cur+1)%P.length)},3600);}
-restart();
-tag.addEventListener('click',function(){show((cur+1)%P.length);restart();});
 })();
 </script>
 </body>
