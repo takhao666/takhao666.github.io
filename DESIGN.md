@@ -10,7 +10,7 @@ colors:
     soft: "#9aa9cc"
     muted: "#7d8bb0"
     line: "rgba(0,240,255,.22)"
-    card: "rgba(7,11,26,.72)"
+    card: "rgba(7,11,26,.84)"
     top: "rgba(4,5,11,.74)"
     accent-a: "#00f0ff"
     accent-b: "#ff2bd6"
@@ -24,7 +24,7 @@ colors:
     soft: "#8f9aab"
     muted: "#778394"
     line: "rgba(165,180,205,.13)"
-    card: "rgba(18,23,31,.5)"
+    card: "rgba(18,23,31,.68)"
     top: "rgba(10,13,18,.6)"
     accent-a: "#8fa6c4"
     accent-b: "#b09aa8"
@@ -103,6 +103,8 @@ motion:
 - 键盘焦点必须可见：格子、卡片、风格按钮、搜索框都有 `:focus-visible` 描边（--a 色 2px）。
 - 点击热区 ≥ 44px（风格按钮、选择页关闭钮已达标；整张卡片是链接）。
 - 分类格子带 `aria-pressed`，筛选/搜索结果数走 `aria-live` 播报，搜索框带 `aria-label`。
+- 性能底线：卡片/格子禁用 `backdrop-filter` 毛玻璃（33 张卡压在动画背景上拖动必卡，2026-12-24 实测），
+  玻璃感靠卡片底色不透明度补偿；分类横条不许加 scroll-snap（吸附跟手打架，拖移发涩）。
 - 动效尊重 `prefers-reduced-motion`：关动画、内容直接显示；背景特效只画一帧静态。
 - 过渡写明属性，禁止 `transition: all`；悬停 300ms ease-out，入场赛博 700ms / 忧郁 1400ms。
 - 渐进增强：无 JS 时选择页隐藏、内容全显；入场动画有 2 秒强制显示安全网，永不黑屏。
