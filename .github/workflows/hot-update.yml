@@ -1,0 +1,37 @@
+name: TrendRadar hot update
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Checkout TrendRadar
+        uses: actions/checkout@v4
+        with:
+          repository: sansan0/TrendRadar
+          path: trendradar-src
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Run TrendRadar
+        working-directory: trendradar-src
+        run: timeout 600 uv run python -m trendradar
+
+      - name: Copy hot page and push
+        run: |
+          cp trendradar-src/output/html/latest/current.html hot/index.html
+          rm -rf trendradar-src
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add hot/index.html
+          git diff --cached --quiet || (git commit -m "TrendRadar hot update" -q && git push -q)
